@@ -21,12 +21,12 @@ export default async function ContentSettingsPage() {
           siteName: content?.siteName ?? "Umox Beauty",
           legalCompanyName: legal.LEGAL_COMPANY_NAME ?? defaultLegalPlaceholders.LEGAL_COMPANY_NAME,
           supportLabel:
-            (content?.supportLabel as "Support" | "Contribution" | "Project Funding" | "Donation") ??
-            "Support",
-          homepageTitle: homepage.title ?? "Support the development of Umox Beauty",
+            (content?.supportLabel as "Services" | "Shop" | "Book Now" | "Purchase") ??
+            "Services",
+          homepageTitle: homepage.title ?? "Personalized Beauty Guidance, Made Simple",
           homepageSubtitle:
             homepage.subtitle ??
-            "Umox Beauty is an independently developed beauty recommendation application created to help users make everyday makeup and beauty decisions more easily and confidently.",
+            "Get personalized beauty recommendations, digital guides and AI-assisted beauty insights based on your preferences, goals and personal style.",
           projectPurpose: legal.PROJECT_PURPOSE ?? defaultLegalPlaceholders.PROJECT_PURPOSE,
           fundUsageDescription:
             legal.FUND_USAGE_DESCRIPTION ?? defaultLegalPlaceholders.FUND_USAGE_DESCRIPTION,

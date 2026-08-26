@@ -10,6 +10,7 @@ datasource db {
 enum PaymentGatewayName {
   STRIPE
   MONERIS
+  PAYPAL
 }
 
 enum SupportTransactionStatus {
@@ -68,6 +69,7 @@ model SupportSession {
   message               String?
   status                SupportTransactionStatus @default(CREATED)
   successfulTransaction String?
+  metadata              Json?
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt
   transactions          SupportTransaction[]
@@ -94,6 +96,7 @@ model SupportTransaction {
   failureCode            String?
   failureMessage         String?
   paidAt                 DateTime?
+  metadata               Json?
   createdAt              DateTime                 @default(now())
   updatedAt              DateTime                 @updatedAt
   session                SupportSession           @relation(fields: [sessionId], references: [id], onDelete: Cascade)

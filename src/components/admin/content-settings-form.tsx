@@ -10,7 +10,7 @@ type ContentSettingsFormProps = {
   initialValues: {
     siteName: string;
     legalCompanyName: string;
-    supportLabel: "Support" | "Contribution" | "Project Funding" | "Donation";
+    supportLabel: "Services" | "Shop" | "Book Now" | "Purchase";
     homepageTitle: string;
     homepageSubtitle: string;
     projectPurpose: string;
@@ -98,10 +98,10 @@ export function ContentSettingsForm({ initialValues }: ContentSettingsFormProps)
                 }))
               }
             >
-              <option value="Support">Support</option>
-              <option value="Contribution">Contribution</option>
-              <option value="Project Funding">Project Funding</option>
-              <option value="Donation">Donation</option>
+              <option value="Services">Services</option>
+              <option value="Shop">Shop</option>
+              <option value="Book Now">Book Now</option>
+              <option value="Purchase">Purchase</option>
             </select>
           </div>
         </div>

@@ -25,31 +25,29 @@ function getStripeClient() {
 export class StripeGateway implements PaymentGateway {
   async createPayment(input: CreatePaymentInput): Promise<CreatePaymentResult> {
     const stripe = getStripeClient();
-    const params: Stripe.PaymentIntentCreateParams = {
+
+    const intent = await stripe.paymentIntents.create({
       amount: input.amount,
       currency: input.currency.toLowerCase(),
       payment_method_types: ["card"],
       automatic_payment_methods: {
         enabled: false
       },
+      receipt_email: input.donorEmail || undefined,
       metadata: {
         transactionId: input.transactionId,
-        donorName: input.donorName,
+        publicReference: input.publicReference,
+        customerName: input.donorName || "Customer",
         ...input.metadata
       }
-    };
-
-    if (input.donorEmail) {
-      params.receipt_email = input.donorEmail;
-    }
-
-    const intent = await stripe.paymentIntents.create(params);
+    });
 
     return {
       gateway: "STRIPE",
       transactionId: input.transactionId,
       gatewayPaymentIntentId: intent.id,
       clientSecret: intent.client_secret ?? undefined,
+      checkoutUrl: undefined,
       status: resolveStripeStatus(intent.status)
     };
   }

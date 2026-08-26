@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { PaymentGatewayName } from "@prisma/client";
-import { Shield, Lock, CreditCard, ArrowLeft } from "lucide-react";
+import { Shield, Lock, CreditCard, ArrowLeft, CheckCircle2, FileText, ReportSearch, UserCheck, Mail } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { SupportCheckoutForm } from "@/components/support/support-checkout-form";
@@ -8,30 +7,89 @@ import { env } from "@/lib/env";
 import { getSiteContent } from "@/lib/content";
 import { getSupportPageGatewayOptions } from "@/server/services/support-service";
 
+type ServiceSku = "STARTER_GUIDE_10" | "PERSONALIZED_REPORT_25" | "PREMIUM_CONSULTATION_50";
+
 const trustItems = [
   { icon: Shield, label: "Operated by a Canadian company" },
   { icon: Lock, label: "Secure processing" },
-  { icon: CreditCard, label: "One-time CAD payment" }
+  { icon: CreditCard, label: "One-time CAD payment" },
+  { icon: Mail, label: "Digital delivery by email" }
 ];
 
-export default async function SupportPage({
-  searchParams
-}: {
-  searchParams: Promise<{ gateway?: string }>;
-}) {
-  const query = await searchParams;
+const services: Array<{
+  sku: ServiceSku;
+  name: string;
+  price: string;
+  amountCents: number;
+  tagline: string;
+  icon: typeof FileText;
+  description: string;
+  bullets: string[];
+  cta: string;
+}> = [
+  {
+    sku: "STARTER_GUIDE_10",
+    name: "Beauty Starter Guide",
+    price: "CA$10",
+    amountCents: 1_000,
+    tagline: "One-time purchase",
+    icon: FileText,
+    description:
+      "A simple personalized digital beauty guide with practical tips, product categories and beauty recommendations based on your preferences.",
+    bullets: [
+      "Basic beauty preferences",
+      "Skin and makeup goals",
+      "Style preferences"
+    ],
+    cta: "Get Starter Guide — $10"
+  },
+  {
+    sku: "PERSONALIZED_REPORT_25",
+    name: "Personalized Beauty Report",
+    price: "CA$25",
+    amountCents: 2_500,
+    tagline: "One-time personalized report",
+    icon: ReportSearch,
+    description:
+      "Receive a more detailed personalized beauty report based on information you provide about yourself.",
+    bullets: [
+      "Age range (optional)",
+      "Beauty goals and skin concerns",
+      "Makeup preferences",
+      "Current products used",
+      "Personal style",
+      "Additional notes"
+    ],
+    cta: "Get Personalized Report — $25"
+  },
+  {
+    sku: "PREMIUM_CONSULTATION_50",
+    name: "Premium AI Beauty Consultation",
+    price: "CA$50",
+    amountCents: 5_000,
+    tagline: "One consultation / one-time purchase",
+    icon: UserCheck,
+    description:
+      "Our most detailed personalized beauty service, combining AI-assisted analysis with customized beauty, product and style recommendations.",
+    bullets: [
+      "Describe yourself and your goals",
+      "Upload photos optionally",
+      "Explain specific beauty questions",
+      "Ask for product/category recommendations",
+      "Ask for makeup/style suggestions"
+    ],
+    cta: "Start Consultation — $50"
+  }
+];
+
+export default async function ServicesCheckoutPage() {
   const content = await getSiteContent();
   const gatewayOptions = await getSupportPageGatewayOptions();
   const presetAmounts = Array.isArray(content.presetAmounts)
     ? (content.presetAmounts as number[])
-    : [1000, 2500, 5000, 10000];
-  const initialGateway =
-    query.gateway === PaymentGatewayName.MONERIS &&
-    gatewayOptions.enabledGateways.includes(PaymentGatewayName.MONERIS)
-      ? PaymentGatewayName.MONERIS
-      : gatewayOptions.defaultGateway;
+    : [1000, 2500, 5000];
 
-  const stripeLive = Boolean(env.STRIPE_PUBLISHABLE_KEY);
+  const anyGatewayReady = Boolean(env.PAYPAL_CLIENT_ID) || Boolean(env.STRIPE_PUBLISHABLE_KEY);
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
@@ -46,14 +104,13 @@ export default async function SupportPage({
       <div className="mt-8 grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="space-y-8">
           <div>
-            <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-              Support
-            </p>
-            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">
-              Support Umox Beauty
+            <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">Services</p>
+            <h1 id="service-checkout" className="mt-3 text-4xl font-semibold tracking-tight text-ink">
+              Choose your beauty service
             </h1>
             <p className="mt-4 text-base leading-8 text-zinc-600">
-              Help us continue building and improving Umox Beauty.
+              Select a service below to begin. All services are one-time digital purchases. No
+              subscription, no recurring charges.
             </p>
           </div>
 
@@ -69,43 +126,80 @@ export default async function SupportPage({
             ))}
           </div>
 
-          <Card>
-            <p className="text-sm font-semibold text-ink">Where your support goes</p>
-            <ul className="mt-4 space-y-3 text-sm leading-7 text-zinc-600">
-              <li>App development</li>
-              <li>AI &amp; recommendation technology</li>
-              <li>Testing, infrastructure, and operations</li>
-            </ul>
-            <p className="mt-4 text-xs leading-6 text-zinc-500">
-              Voluntary one-time project support. Not an investment, equity, or charitable tax
-              receipt.
-            </p>
-          </Card>
+          <div className="space-y-4">
+            {services.map((svc) => (
+              <Card key={svc.sku} id={`sku-${svc.sku}`} className="p-6 scroll-mt-28">
+                <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-soft">
+                      <svc.icon className="h-5 w-5 text-brand" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-brand">
+                        {svc.tagline}
+                      </p>
+                      <h2 className="mt-1 text-lg font-semibold text-ink">{svc.name}</h2>
+                      <p className="mt-2 text-sm leading-7 text-zinc-600">{svc.description}</p>
+                      <ul className="mt-3 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                        {svc.bullets.map((b) => (
+                          <li key={b} className="flex items-start gap-2 text-sm text-zinc-700">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-brand/80" />
+                            <span className="leading-6">{b}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  <div className="flex flex-col items-start gap-3 md:items-end">
+                    <p className="text-2xl font-semibold tracking-tight text-ink md:text-right">
+                      {svc.price}
+                    </p>
+                    <a
+                      href="#service-form"
+                      className="inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-zinc-50"
+                      onClick={(e) => {
+                        const params = new URLSearchParams(window.location.search);
+                        params.set("sku", svc.sku);
+                        window.history.replaceState({}, "", `?${params.toString()}`);
+                        window.dispatchEvent(
+                          new CustomEvent("umox:select-sku", { detail: { sku: svc.sku, amount: svc.amountCents } })
+                        );
+                        const form = document.getElementById("service-form");
+                        if (form) {
+                          e.preventDefault();
+                          form.scrollIntoView({ behavior: "smooth", block: "start" });
+                        }
+                      }}
+                    >
+                      {svc.cta}
+                    </a>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
 
-        {stripeLive ? (
-          <SupportCheckoutForm
-            presetAmounts={presetAmounts}
-            stripeEnabled={Boolean(env.STRIPE_PUBLISHABLE_KEY)}
-            stripePublishableKey={env.STRIPE_PUBLISHABLE_KEY ?? ""}
-            enabledGateways={gatewayOptions.enabledGateways}
-            initialGateway={initialGateway}
-            minAmountCents={gatewayOptions.minAmountCents}
-            maxAmountCents={gatewayOptions.maxAmountCents}
-          />
-        ) : (
-          <Card className="flex flex-col items-center justify-center p-10 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100">
-              <CreditCard className="h-5 w-5 text-zinc-500" />
-            </div>
-            <p className="mt-6 text-base font-semibold text-ink">
-              Online support is currently being prepared.
-            </p>
-            <p className="mt-2 text-sm leading-7 text-zinc-500">
-              Please check back soon.
-            </p>
-          </Card>
-        )}
+        <div id="service-form" className="scroll-mt-28">
+          {anyGatewayReady ? (
+            <SupportCheckoutForm
+              presetAmounts={presetAmounts}
+              initialGateway={gatewayOptions.defaultGateway}
+              minAmountCents={gatewayOptions.minAmountCents}
+              maxAmountCents={gatewayOptions.maxAmountCents}
+            />
+          ) : (
+            <Card className="flex flex-col items-center justify-center p-10 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100">
+                <CreditCard className="h-5 w-5 text-zinc-500" />
+              </div>
+              <p className="mt-6 text-base font-semibold text-ink">
+                Online checkout is currently being prepared.
+              </p>
+              <p className="mt-2 text-sm leading-7 text-zinc-500">Please check back soon.</p>
+            </Card>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ describe("admin settings validation", () => {
       defaultGateway: "STRIPE",
       stripeEnabled: true,
       monerisEnabled: false,
+      paypalEnabled: false,
       environment: "test",
       minAmount: 1000,
       maxAmount: 200000,
@@ -20,18 +21,20 @@ describe("admin settings validation", () => {
     const parsed = contentSettingsSchema.parse({
       siteName: "Umox Beauty",
       legalCompanyName: "1498780 B.C. LTD.",
-      supportLabel: "Support",
-      homepageTitle: "Support the development of Umox Beauty",
+      supportLabel: "Services",
+      homepageTitle: "Personalized Beauty Guidance, Made Simple",
       homepageSubtitle:
-        "Umox Beauty is an independently developed beauty recommendation application created to help users make everyday makeup and beauty decisions more easily and confidently.",
-      projectPurpose: "To develop and operate Umox Beauty as an independent beauty recommendation application.",
-      fundUsageDescription: "Funds are used for development, infrastructure, testing, hosting, and operations.",
+        "Get personalized beauty recommendations, digital guides and AI-assisted beauty insights based on your preferences, goals and personal style.",
+      projectPurpose:
+        "To deliver personalized digital beauty services including AI-assisted recommendations, digital guides, personalized reports and online beauty consultations.",
+      fundUsageDescription:
+        "Service revenue is used for day-to-day operations, platform hosting, AI tooling, product improvements, payment processing and customer support.",
       supportEmail: "yzyzoey19960105@outlook.com",
       registeredAddress: "4837 Gilpin Ct, Burnaby, BC V5G 3A2, Canada",
       businessNumber: "752706424BC0001",
       contactPhone: ""
     });
 
-    expect(parsed.supportLabel).toBe("Support");
+    expect(parsed.supportLabel).toBe("Services");
   });
 });

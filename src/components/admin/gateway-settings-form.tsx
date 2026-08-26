@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/field";
 
 type GatewayConfig = {
-  gateway: "STRIPE" | "MONERIS";
+  gateway: "STRIPE" | "MONERIS" | "PAYPAL";
   enabled: boolean;
   isDefault: boolean;
   environment: string;
@@ -23,16 +23,27 @@ type GatewayConfig = {
 export function GatewaySettingsForm({ configs }: { configs: GatewayConfig[] }) {
   const stripe = configs.find((item) => item.gateway === "STRIPE");
   const moneris = configs.find((item) => item.gateway === "MONERIS");
+  const paypal = configs.find((item) => item.gateway === "PAYPAL");
 
   const initialPresetAmounts = useMemo(
     () => (stripe?.nonSensitiveSettings?.presetAmounts ?? [1000, 2500, 5000, 10000]).join(", "),
     [stripe]
   );
 
+  const computedDefault =
+    paypal?.isDefault === true
+      ? "PAYPAL"
+      : stripe?.isDefault === true
+        ? "STRIPE"
+        : moneris?.isDefault === true
+          ? "MONERIS"
+          : "PAYPAL";
+
   const [state, setState] = useState({
-    defaultGateway: stripe?.isDefault ? "STRIPE" : moneris?.isDefault ? "MONERIS" : "STRIPE",
+    defaultGateway: computedDefault as "STRIPE" | "MONERIS" | "PAYPAL",
     stripeEnabled: stripe?.enabled ?? true,
     monerisEnabled: moneris?.enabled ?? false,
+    paypalEnabled: paypal?.enabled ?? true,
     environment: (stripe?.environment ?? "test") as "test" | "live",
     minAmount: String(stripe?.nonSensitiveSettings?.minAmount ?? 100),
     maxAmount: String(stripe?.nonSensitiveSettings?.maxAmount ?? 200000),
@@ -58,6 +69,7 @@ export function GatewaySettingsForm({ configs }: { configs: GatewayConfig[] }) {
         defaultGateway: state.defaultGateway,
         stripeEnabled: state.stripeEnabled,
         monerisEnabled: state.monerisEnabled,
+        paypalEnabled: state.paypalEnabled,
         environment: state.environment,
         minAmount: Number(state.minAmount),
         maxAmount: Number(state.maxAmount),
@@ -93,10 +105,11 @@ export function GatewaySettingsForm({ configs }: { configs: GatewayConfig[] }) {
               onChange={(event) =>
                 setState((current) => ({
                   ...current,
-                  defaultGateway: event.target.value as "STRIPE" | "MONERIS"
+                  defaultGateway: event.target.value as "STRIPE" | "MONERIS" | "PAYPAL"
                 }))
               }
             >
+              <option value="PAYPAL">PayPal (Recommended default)</option>
               <option value="STRIPE">Stripe</option>
               <option value="MONERIS">Moneris</option>
             </select>
@@ -119,7 +132,18 @@ export function GatewaySettingsForm({ configs }: { configs: GatewayConfig[] }) {
           </label>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
+          <label className="flex items-start gap-3 rounded-2xl border border-black/10 bg-zinc-50 p-4 text-sm text-zinc-700">
+            <input
+              type="checkbox"
+              checked={state.paypalEnabled}
+              onChange={(event) => setState((current) => ({ ...current, paypalEnabled: event.target.checked }))}
+            />
+            <span>
+              <span className="block font-medium text-ink">Enable PayPal</span>
+              <span>Primary hosted checkout via PayPal Advanced.</span>
+            </span>
+          </label>
           <label className="flex items-start gap-3 rounded-2xl border border-black/10 bg-zinc-50 p-4 text-sm text-zinc-700">
             <input
               type="checkbox"
@@ -128,7 +152,7 @@ export function GatewaySettingsForm({ configs }: { configs: GatewayConfig[] }) {
             />
             <span>
               <span className="block font-medium text-ink">Enable Stripe</span>
-              <span>Primary credit-card gateway.</span>
+              <span>Secondary card checkout via pay.stripe.com.</span>
             </span>
           </label>
           <label className="flex items-start gap-3 rounded-2xl border border-black/10 bg-zinc-50 p-4 text-sm text-zinc-700">

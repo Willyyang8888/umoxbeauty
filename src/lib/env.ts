@@ -13,12 +13,19 @@ const envSchema = z.object({
   MONERIS_STORE_ID: z.string().optional(),
   MONERIS_API_TOKEN: z.string().optional(),
   MONERIS_ENVIRONMENT: z.string().optional(),
+  PAYPAL_ENVIRONMENT: z.enum(["sandbox", "live"]).default("sandbox"),
+  PAYPAL_CLIENT_ID: z.string().optional(),
+  PAYPAL_CLIENT_SECRET: z.string().optional(),
+  PAYPAL_WEBHOOK_ID: z.string().optional(),
+  PAYPAL_WEBHOOK_SECRET: z.string().optional(),
+  PAYPAL_MERCHANT_ID: z.string().optional(),
   EMAIL_PROVIDER_API_KEY: z.string().optional(),
   EMAIL_FROM: z.string().optional(),
   RECEIPT_SENDER_NAME: z.string().optional(),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().optional(),
-  ADMIN_NAME: z.string().optional()
+  ADMIN_NAME: z.string().optional(),
+  ADMIN_RESET_TOKEN: z.string().optional()
 });
 
 export const env = envSchema.parse({
@@ -34,6 +41,12 @@ export const env = envSchema.parse({
   MONERIS_STORE_ID: process.env.MONERIS_STORE_ID,
   MONERIS_API_TOKEN: process.env.MONERIS_API_TOKEN,
   MONERIS_ENVIRONMENT: process.env.MONERIS_ENVIRONMENT,
+  PAYPAL_ENVIRONMENT: process.env.PAYPAL_ENVIRONMENT,
+  PAYPAL_CLIENT_ID: process.env.PAYPAL_CLIENT_ID,
+  PAYPAL_CLIENT_SECRET: process.env.PAYPAL_CLIENT_SECRET,
+  PAYPAL_WEBHOOK_ID: process.env.PAYPAL_WEBHOOK_ID,
+  PAYPAL_WEBHOOK_SECRET: process.env.PAYPAL_WEBHOOK_SECRET,
+  PAYPAL_MERCHANT_ID: process.env.PAYPAL_MERCHANT_ID,
   EMAIL_PROVIDER_API_KEY: process.env.EMAIL_PROVIDER_API_KEY,
   EMAIL_FROM: process.env.EMAIL_FROM,
   RECEIPT_SENDER_NAME: process.env.RECEIPT_SENDER_NAME,

@@ -22,7 +22,7 @@ async function main() {
     where: { gateway: PaymentGatewayName.STRIPE },
     update: {
       enabled: true,
-      isDefault: true,
+      isDefault: false,
       environment: "test",
       nonSensitiveSettings: {
         publishableKeyConfigured: false,
@@ -36,7 +36,7 @@ async function main() {
     create: {
       gateway: PaymentGatewayName.STRIPE,
       enabled: true,
-      isDefault: true,
+      isDefault: false,
       environment: "test",
       nonSensitiveSettings: {
         publishableKeyConfigured: false,
@@ -66,6 +66,27 @@ async function main() {
       environment: "test",
       nonSensitiveSettings: {
         blocker: "BLOCKED_BY_MONERIS_ACCOUNT_CONFIGURATION"
+      }
+    }
+  });
+
+  await prisma.gatewayConfiguration.upsert({
+    where: { gateway: PaymentGatewayName.PAYPAL },
+    update: {
+      enabled: true,
+      isDefault: true,
+      environment: "sandbox",
+      nonSensitiveSettings: {
+        environment: "sandbox"
+      }
+    },
+    create: {
+      gateway: PaymentGatewayName.PAYPAL,
+      enabled: true,
+      isDefault: true,
+      environment: "sandbox",
+      nonSensitiveSettings: {
+        environment: "sandbox"
       }
     }
   });

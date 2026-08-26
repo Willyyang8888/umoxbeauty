@@ -7,93 +7,185 @@ import {
   Shield,
   Lock,
   CreditCard,
-  Heart
+  FileText,
+  ReportSearch,
+  UserCheck,
+  CheckCircle2,
+  HelpCircle,
+  ChevronDown,
+  Photo,
+  Mail,
+  FileQuestion
 } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
-import { getSiteContent } from "@/lib/content";
 
-const whatWereBuilding = [
+const valueProps = [
   {
     icon: Sparkles,
     title: "Personalized recommendations",
-    body: "Makeup ideas based on your tone, style, occasion, preferences, and budget."
+    body: "Makeup ideas, product suggestions and beauty guidance based on your tone, style, occasion, preferences and budget."
   },
   {
     icon: Palette,
-    title: "Use what you already own",
-    body: "Build looks around products already in your collection."
+    title: "Practical daily beauty guidance",
+    body: "Get routines, colour pairings and suggestions that work for your lifestyle and the products you already own."
   },
   {
     icon: Lightbulb,
     title: "Smarter beauty decisions",
-    body: "Get practical suggestions without spending hours comparing products."
+    body: "Clear, actionable suggestions without the noise of endless product comparisons and sponsored content."
   }
 ];
 
-const supportAreas = [
-  "App development",
-  "AI & recommendation technology",
-  "Testing & infrastructure"
+const services = [
+  {
+    icon: FileText,
+    sku: "STARTER_GUIDE_10",
+    name: "Beauty Starter Guide",
+    price: "CA$10",
+    amountCents: 1_000,
+    tagline: "One-time purchase",
+    description:
+      "A simple personalized digital beauty guide with practical tips, product categories and beauty recommendations based on your preferences.",
+    customerProvides: [
+      "Basic beauty preferences",
+      "Skin and makeup goals",
+      "Style preferences"
+    ],
+    delivery: "Digital beauty guide delivered online.",
+    cta: "Get Starter Guide — $10"
+  },
+  {
+    icon: ReportSearch,
+    sku: "PERSONALIZED_REPORT_25",
+    name: "Personalized Beauty Report",
+    price: "CA$25",
+    amountCents: 2_500,
+    tagline: "One-time personalized report",
+    featured: true,
+    description:
+      "Receive a more detailed personalized beauty report based on information you provide about yourself.",
+    customerProvides: [
+      "Age range (optional)",
+      "Beauty goals and skin concerns",
+      "Makeup and product preferences",
+      "Products currently used",
+      "Personal style and additional notes",
+      "Photo upload (optional) for enhanced recommendations"
+    ],
+    delivery: "Personalized digital beauty report with recommendations and practical suggestions.",
+    cta: "Get Personalized Report — $25"
+  },
+  {
+    icon: UserCheck,
+    sku: "PREMIUM_CONSULTATION_50",
+    name: "Premium AI Beauty Consultation",
+    price: "CA$50",
+    amountCents: 5_000,
+    tagline: "One consultation / one-time purchase",
+    description:
+      "Our most detailed personalized beauty service, combining AI-assisted analysis with customized beauty, product and style recommendations.",
+    customerProvides: [
+      "Your background and beauty goals",
+      "Specific beauty questions you want answered",
+      "Product and category recommendations requested",
+      "Makeup and style suggestions desired",
+      "Photo upload (optional) for deeper personalization"
+    ],
+    delivery: "A detailed personalized consultation and digital recommendation report.",
+    cta: "Start Consultation — $50"
+  }
+];
+
+const howItWorks = [
+  {
+    step: "01",
+    title: "Choose Your Service",
+    body: "Select the level of personalized beauty guidance you want."
+  },
+  {
+    step: "02",
+    title: "Tell Us About Yourself",
+    body: "Complete a short questionnaire and optionally upload photos."
+  },
+  {
+    step: "03",
+    title: "Receive Your Recommendations",
+    body: "Receive your personalized digital beauty guide or consultation online."
+  }
 ];
 
 const trustStrip = [
   { icon: Shield, label: "Operated by a Canadian company" },
   { icon: Lock, label: "Secure payment processing" },
   { icon: CreditCard, label: "One-time payment only" },
-  { icon: Heart, label: "Voluntary project support" }
+  { icon: Mail, label: "Digital delivery to your email" }
 ];
 
-export default async function HomePage() {
-  const content = await getSiteContent();
+const faqs = [
+  {
+    q: "Do I need to upload a photo?",
+    a: "No. Photo upload is optional. You can receive recommendations based entirely on the information you provide."
+  },
+  {
+    q: "Is this a subscription?",
+    a: "No. All current services are one-time purchases."
+  },
+  {
+    q: "How will I receive my service?",
+    a: "Your personalized guide, report or consultation will be delivered digitally to the email address provided with your order."
+  },
+  {
+    q: "Are recommendations medical advice?",
+    a: "No. UMOX Beauty provides general beauty, cosmetic and style recommendations and does not provide medical diagnosis or medical treatment."
+  }
+];
 
+export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-12 md:py-16">
       <section className="space-y-8">
         <div className="space-y-6 text-center">
           <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-            Independent beauty technology
+            Online beauty digital services
           </p>
           <h1 className="mx-auto max-w-4xl text-4xl font-semibold tracking-tight text-ink md:text-6xl">
-            Beauty decisions, made simpler.
+            Personalized Beauty Guidance, Made Simple
           </h1>
           <p className="mx-auto max-w-2xl text-base leading-8 text-zinc-600 md:text-lg">
-            Umox Beauty is an independent beauty recommendation app being built to help users
-            find makeup looks, colours, and products that fit their style, preferences, and
-            budget.
+            Get personalized beauty recommendations, digital guides and AI-assisted beauty
+            insights based on your preferences, goals and personal style.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/support"
+              href="/support#service-checkout"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white"
             >
-              Support Umox Beauty
+              Choose a Service
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/about"
+              href="#how-it-works"
               className="inline-flex items-center rounded-full border border-black/10 px-6 py-3 text-sm font-semibold text-ink"
             >
-              Learn More
+              How It Works
             </Link>
           </div>
-          <p className="text-sm text-zinc-500">
-            One-time voluntary support. No account required.
-          </p>
         </div>
       </section>
 
       <section className="mt-20">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-            What we&apos;re building
+            What we offer
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-            A better way to explore beauty
+            Beauty services built around you
           </h2>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
-          {whatWereBuilding.map((item) => (
+          {valueProps.map((item) => (
             <Card key={item.title} className="p-6">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft">
                 <item.icon className="h-5 w-5 text-brand" />
@@ -105,41 +197,132 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="mt-20">
-        <Card className="p-8 md:p-10">
-          <div className="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-                Support the project
+      <section id="services" className="mt-24 scroll-mt-24">
+        <div className="mb-10 text-center">
+          <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
+            Our services
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+            Choose the service that fits you
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-zinc-600">
+            Every service is delivered digitally. All purchases are one-time — no subscription, no
+            recurring charges.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-3">
+          {services.map((svc) => (
+            <Card
+              key={svc.sku}
+              className={`relative flex flex-col p-7 ${
+                svc.featured ? "ring-2 ring-brand shadow-xl shadow-brand/10" : ""
+              }`}
+            >
+              {svc.featured ? (
+                <div className="absolute right-6 top-0 -translate-y-1/2 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+                  Most popular
+                </div>
+              ) : null}
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft">
+                <svc.icon className="h-5 w-5 text-brand" />
+              </div>
+              <p className="mt-5 text-sm font-semibold text-brand">{svc.tagline}</p>
+              <h3 className="mt-1 text-xl font-semibold text-ink">{svc.name}</h3>
+              <p className="mt-4 text-4xl font-semibold tracking-tight text-ink">
+                {svc.price}
               </p>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-                Help us build Umox Beauty
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-zinc-600">
-                Every contribution helps support the continued development and improvement of
-                Umox Beauty.
-              </p>
+              <p className="mt-4 text-sm leading-7 text-zinc-600">{svc.description}</p>
+              <div className="mt-5">
+                <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
+                  You&apos;ll provide
+                </p>
+                <ul className="mt-2 space-y-2">
+                  {svc.customerProvides.map((row) => (
+                    <li key={row} className="flex items-start gap-2 text-sm text-zinc-700">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-brand" />
+                      <span className="leading-6">{row}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-5 flex items-start gap-2 text-sm text-zinc-600">
+                <FileText className="mt-0.5 h-4 w-4 flex-none text-zinc-400" />
+                <span className="leading-6">{svc.delivery}</span>
+              </div>
               <Link
-                href="/support"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-white"
+                href={`/support#sku-${svc.sku}`}
+                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white"
               >
-                Make a contribution
+                {svc.cta}
                 <ArrowRight className="h-4 w-4" />
               </Link>
-            </div>
-            <div className="grid gap-3">
-              {supportAreas.map((area) => (
-                <div
-                  key={area}
-                  className="flex items-center gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4"
-                >
-                  <span className="h-2 w-2 rounded-full bg-brand" />
-                  <span className="text-sm font-medium text-ink">{area}</span>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section id="how-it-works" className="mt-24 scroll-mt-24">
+        <Card className="p-8 md:p-10">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
+              Simple process
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+              How It Works
+            </h2>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {howItWorks.map((item) => (
+              <div key={item.step} className="space-y-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-sm font-semibold text-brand">
+                  {item.step}
                 </div>
-              ))}
+                <p className="text-base font-semibold text-ink">{item.title}</p>
+                <p className="text-sm leading-7 text-zinc-600">{item.body}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
+              <Photo className="mt-0.5 h-4 w-4 flex-none text-brand" />
+              <span className="leading-6">
+                Photo upload is always optional. Recommendations work perfectly with text information alone.
+              </span>
+            </div>
+            <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
+              <CreditCard className="mt-0.5 h-4 w-4 flex-none text-brand" />
+              <span className="leading-6">
+                One-time payment only. Accepted methods include credit card, debit card, Stripe, PayPal and additional payment processors.
+              </span>
             </div>
           </div>
         </Card>
+      </section>
+
+      <section id="faq" className="mt-24 scroll-mt-24">
+        <div className="mb-8 text-center">
+          <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">FAQ</p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+            Frequently asked questions
+          </h2>
+        </div>
+        <div className="mx-auto max-w-3xl space-y-3">
+          {faqs.map((item) => (
+            <Card key={item.q} className="p-5">
+              <details className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
+                  <div className="flex items-start gap-3">
+                    <HelpCircle className="mt-0.5 h-4 w-4 flex-none text-brand" />
+                    <span className="text-sm font-semibold text-ink">{item.q}</span>
+                  </div>
+                  <ChevronDown className="h-4 w-4 flex-none text-zinc-500 transition group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 pl-7 text-sm leading-7 text-zinc-600">{item.a}</p>
+              </details>
+            </Card>
+          ))}
+        </div>
       </section>
 
       <section className="mt-16">
@@ -154,10 +337,17 @@ export default async function HomePage() {
             </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs leading-6 text-zinc-500">
-          Support is voluntary, non-recurring, and does not represent an investment, equity, or
-          charitable tax receipt.
-        </p>
+        <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 text-center text-xs leading-6 text-zinc-500">
+          Umox Beauty digital services are one-time purchases delivered electronically. Before purchasing, review the{" "}
+          <Link href="/legal/refund-policy" className="underline underline-offset-2 hover:text-ink">
+            refund policy
+          </Link>{" "}
+          and{" "}
+          <Link href="/legal/terms-of-use" className="underline underline-offset-2 hover:text-ink">
+            terms of service
+          </Link>
+          . If you have any questions about a purchased service, contact us at any time.
+        </div>
       </section>
     </div>
   );

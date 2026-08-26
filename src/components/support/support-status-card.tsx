@@ -20,7 +20,7 @@ type SupportStatusCardProps = {
 export function SupportStatusCard({ title, description, transaction }: SupportStatusCardProps) {
   return (
     <Card className="mx-auto max-w-2xl">
-      <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">Support status</p>
+      <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">Order status</p>
       <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">{title}</h1>
       <p className="mt-3 text-sm leading-7 text-zinc-600">{description}</p>
 
@@ -51,7 +51,7 @@ export function SupportStatusCard({ title, description, transaction }: SupportSt
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/support" className="rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white">
-          Return to support page
+          Return to services
         </Link>
         <Link href="/" className="rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink">
           Back to homepage

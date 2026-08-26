@@ -13,8 +13,14 @@ import {
 import { buildIdempotencyKey, generatePublicReference } from "@/lib/ids";
 import { prisma } from "@/lib/prisma";
 import { dispatchReceipt } from "@/lib/receipt";
-import { canTransitionStatus, resolveStripeStatus } from "@/lib/transaction-status";
+import {
+  canTransitionStatus,
+  resolvePayPalCaptureStatus,
+  resolvePayPalOrderStatus,
+  resolveStripeStatus
+} from "@/lib/transaction-status";
 import { minAmountCents, maxAmountCents, validateAmount } from "@/features/support/schema";
+import { env } from "@/lib/env";
 
 type CheckoutInput = {
   amount: number;
@@ -24,6 +30,7 @@ type CheckoutInput = {
   isAnonymous: boolean;
   message?: string;
   preferredGateway?: PaymentGatewayName;
+  serviceSku?: string;
 };
 
 async function getGatewayAmountBounds(): Promise<{ min: number; max: number }> {
@@ -37,7 +44,7 @@ export async function createCheckoutSession(input: CheckoutInput) {
     const formatCad = (cents: number) =>
       new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
     throw new Error(
-      `Support amount must be between ${formatCad(minAllowed)} and ${formatCad(maxAllowed)}.`
+      `Service purchase amount must be between ${formatCad(minAllowed)} and ${formatCad(maxAllowed)}.`
     );
   }
 
@@ -46,20 +53,26 @@ export async function createCheckoutSession(input: CheckoutInput) {
   const selectedGateway = await resolveCheckoutGateway(input.preferredGateway);
   const gateway = await createPaymentGateway(selectedGateway);
 
-  const normalizedName = input.donorName.trim() || "Anonymous Supporter";
+  const normalizedName = input.donorName.trim() || "Customer";
   const normalizedEmail = input.donorEmail.trim();
+  const normalizedSku = input.serviceSku ?? undefined;
 
   const session = await prisma.supportSession.create({
     data: {
       publicReference: sessionReference,
-      paymentLabel: "SUPPORT",
+      paymentLabel: "SERVICE_PURCHASE",
       requestedAmount: input.amount,
       currency: input.currency,
       donorName: normalizedName,
       donorEmail: normalizedEmail,
       isAnonymous: input.isAnonymous || !normalizedEmail,
       message: input.message,
-      status: SupportTransactionStatus.CREATED
+      status: SupportTransactionStatus.CREATED,
+      metadata: {
+        serviceSku: normalizedSku,
+        channel: "web_checkout",
+        orderType: "digital_beauty_service"
+      }
     }
   });
 
@@ -71,13 +84,18 @@ export async function createCheckoutSession(input: CheckoutInput) {
       amount: input.amount,
       currency: input.currency,
       status: SupportTransactionStatus.CREATED,
+      paymentType: "SERVICE_PURCHASE",
       donorName: normalizedName,
       donorEmail: normalizedEmail,
       isAnonymous: input.isAnonymous || !normalizedEmail,
-      message: input.message
+      message: input.message,
+      metadata: {
+        serviceSku: normalizedSku
+      }
     }
   });
 
+  const baseUrl = env.APP_URL ?? env.NEXTAUTH_URL ?? "http://localhost:3000";
   const result = await gateway.createPayment({
     transactionId: transaction.id,
     publicReference: transaction.publicReference,
@@ -85,7 +103,7 @@ export async function createCheckoutSession(input: CheckoutInput) {
     currency: input.currency,
     donorEmail: normalizedEmail,
     donorName: normalizedName,
-    returnUrl: ""
+    returnUrl: `${baseUrl}/support/${transaction.publicReference}/processing`
   });
 
   await prisma.paymentAttempt.create({
@@ -118,6 +136,9 @@ export async function createCheckoutSession(input: CheckoutInput) {
     gateway: result.gateway,
     clientSecret: result.clientSecret,
     checkoutUrl: result.checkoutUrl,
+    stripePublishableKey: env.STRIPE_PUBLISHABLE_KEY ?? "",
+    amountCents: input.amount,
+    currency: input.currency,
     status: result.status,
     donorName: normalizedName,
     donorEmail: normalizedEmail
@@ -133,6 +154,9 @@ export async function getSupportPageGatewayOptions() {
   return {
     defaultGateway: summary.defaultGateway,
     enabledGateways: summary.enabledGateways,
+    stripeEnabled: summary.stripeEnabled,
+    monerisEnabled: summary.monerisEnabled,
+    paypalEnabled: summary.paypalEnabled,
     minAmountCents: bounds.min,
     maxAmountCents: bounds.max
   };
@@ -153,7 +177,8 @@ export async function handleStripeWebhookEvent(event: {
   payload: Record<string, unknown>;
 }) {
   const payloadHash = crypto.createHash("sha256").update(JSON.stringify(event.payload)).digest("hex");
-  const paymentIntentId = typeof event.payload.id === "string" ? event.payload.id : undefined;
+
+  const { transactionId, paymentIntentId } = extractStripeIdentifiers(event.eventType, event.payload);
 
   const existing = await prisma.webhookEvent.findUnique({
     where: { gatewayEventId: event.eventId }
@@ -163,11 +188,15 @@ export async function handleStripeWebhookEvent(event: {
     return { duplicated: true };
   }
 
-  const transaction = paymentIntentId
-    ? await prisma.supportTransaction.findFirst({
-        where: { gatewayPaymentIntentId: paymentIntentId }
+  const transaction = transactionId
+    ? await prisma.supportTransaction.findUnique({
+        where: { id: transactionId }
       })
-    : null;
+    : paymentIntentId
+      ? await prisma.supportTransaction.findFirst({
+          where: { gatewayPaymentIntentId: paymentIntentId }
+        })
+      : null;
 
   await prisma.webhookEvent.create({
     data: {
@@ -193,13 +222,25 @@ export async function handleStripeWebhookEvent(event: {
     return { duplicated: false, updated: false };
   }
 
+  const nextGatewayTxId =
+    !transaction.gatewayTransactionId && event.eventType === "checkout.session.completed"
+      ? extractChargeIdFromCheckout(event.payload)
+      : transaction.gatewayTransactionId;
+
   const objectStatus = typeof event.payload.status === "string" ? event.payload.status : "processing";
   const nextStatus =
     event.eventType === "charge.refunded"
       ? SupportTransactionStatus.REFUNDED
       : event.eventType === "charge.dispute.created"
         ? SupportTransactionStatus.DISPUTED
-        : resolveStripeStatus(objectStatus);
+        : event.eventType === "checkout.session.completed" ||
+            event.eventType === "checkout.session.async_payment_succeeded"
+          ? SupportTransactionStatus.SUCCEEDED
+          : event.eventType === "checkout.session.async_payment_failed"
+            ? SupportTransactionStatus.FAILED
+            : event.eventType === "checkout.session.expired"
+              ? SupportTransactionStatus.CANCELED
+              : resolveStripeStatus(objectStatus);
 
   const updateAllowed = canTransitionStatus(transaction.status, nextStatus);
 
@@ -208,6 +249,8 @@ export async function handleStripeWebhookEvent(event: {
       where: { id: transaction.id },
       data: {
         status: nextStatus,
+        gatewayPaymentIntentId: paymentIntentId ?? transaction.gatewayPaymentIntentId,
+        gatewayTransactionId: nextGatewayTxId ?? transaction.gatewayTransactionId,
         paidAt: nextStatus === SupportTransactionStatus.SUCCEEDED ? new Date() : transaction.paidAt,
         failureMessage: nextStatus === SupportTransactionStatus.FAILED ? "Payment failed" : transaction.failureMessage
       }
@@ -236,6 +279,214 @@ export async function handleStripeWebhookEvent(event: {
   });
 
   return { duplicated: false, updated: updateAllowed };
+}
+
+function extractStripeIdentifiers(eventType: string, payload: Record<string, unknown>) {
+  let transactionId: string | undefined;
+  let paymentIntentId: string | undefined;
+
+  if (eventType.startsWith("checkout.session.")) {
+    transactionId = typeof payload.client_reference_id === "string" ? payload.client_reference_id : undefined;
+    paymentIntentId =
+      typeof payload.payment_intent === "string" ? payload.payment_intent : undefined;
+  } else {
+    paymentIntentId =
+      typeof payload.payment_intent === "string"
+        ? payload.payment_intent
+        : typeof payload.id === "string" && String(payload.id).startsWith("pi_")
+          ? payload.id
+          : undefined;
+  }
+
+  return { transactionId, paymentIntentId };
+}
+
+function extractChargeIdFromCheckout(payload: Record<string, unknown>): string | undefined {
+  const setupDetails = payload.setup_intent as unknown | undefined;
+  return undefined;
+}
+
+export async function handlePayPalWebhookEvent(event: {
+  eventId: string;
+  eventType: string;
+  payload: Record<string, unknown>;
+}) {
+  const payloadHash = crypto.createHash("sha256").update(JSON.stringify(event.payload)).digest("hex");
+
+  const existing = await prisma.webhookEvent.findUnique({
+    where: { gatewayEventId: event.eventId }
+  });
+
+  if (existing) {
+    return { duplicated: true };
+  }
+
+  const { customId, captureId, orderId } = extractPayPalIdentifiers(event.payload);
+
+  const transaction = customId
+    ? await prisma.supportTransaction.findUnique({
+        where: { id: customId }
+      })
+    : orderId
+      ? await prisma.supportTransaction.findFirst({
+          where: { gatewayPaymentIntentId: orderId }
+        })
+      : captureId
+        ? await prisma.supportTransaction.findFirst({
+            where: { gatewayTransactionId: captureId }
+          })
+        : null;
+
+  await prisma.webhookEvent.create({
+    data: {
+      transactionId: transaction?.id,
+      gateway: PaymentGatewayName.PAYPAL,
+      gatewayEventId: event.eventId,
+      eventType: event.eventType,
+      payloadHash,
+      processingStatus: WebhookProcessingStatus.RECEIVED
+    }
+  });
+
+  if (!transaction) {
+    await prisma.webhookEvent.update({
+      where: { gatewayEventId: event.eventId },
+      data: {
+        processingStatus: WebhookProcessingStatus.FAILED,
+        errorMessage: "Transaction not found",
+        processedAt: new Date()
+      }
+    });
+    return { duplicated: false, updated: false };
+  }
+
+  const nextStatus = resolvePayPalWebhookStatus(event.eventType, event.payload);
+  const updateAllowed = canTransitionStatus(transaction.status, nextStatus);
+
+  const eventCaptureId = extractCaptureIdFromPayload(event.payload);
+  const nextGatewayTxId =
+    eventCaptureId && !transaction.gatewayTransactionId
+      ? eventCaptureId
+      : transaction.gatewayTransactionId;
+
+  if (updateAllowed) {
+    await prisma.supportTransaction.update({
+      where: { id: transaction.id },
+      data: {
+        status: nextStatus,
+        gatewayTransactionId: nextGatewayTxId,
+        paidAt: nextStatus === SupportTransactionStatus.SUCCEEDED ? new Date() : transaction.paidAt,
+        failureMessage:
+          nextStatus === SupportTransactionStatus.FAILED
+            ? extractPayPalFailureReason(event.payload)
+            : transaction.failureMessage
+      }
+    });
+
+    await prisma.supportSession.update({
+      where: { id: transaction.sessionId },
+      data: {
+        status: nextStatus,
+        successfulTransaction:
+          nextStatus === SupportTransactionStatus.SUCCEEDED ? transaction.id : undefined
+      }
+    });
+
+    if (nextStatus === SupportTransactionStatus.SUCCEEDED) {
+      await dispatchReceipt(transaction.id);
+    }
+  }
+
+  await prisma.webhookEvent.update({
+    where: { gatewayEventId: event.eventId },
+    data: {
+      processingStatus: updateAllowed ? WebhookProcessingStatus.PROCESSED : WebhookProcessingStatus.SKIPPED_DUPLICATE,
+      processedAt: new Date()
+    }
+  });
+
+  return { duplicated: false, updated: updateAllowed };
+}
+
+function extractPayPalIdentifiers(resource: Record<string, unknown>) {
+  const customId = typeof resource.custom_id === "string" ? resource.custom_id : undefined;
+  const orderId = typeof resource.id === "string" && looksLikeOrderId(resource.id, resource)
+    ? resource.id
+    : undefined;
+  const captureId = extractCaptureIdFromPayload(resource);
+  return { customId, orderId, captureId };
+}
+
+function looksLikeOrderId(id: string, resource: Record<string, unknown>): boolean {
+  if (resource.intent) return true;
+  if (resource.status && ["CREATED", "SAVED", "APPROVED", "COMPLETED", "VOIDED"].includes(String(resource.status))) {
+    return true;
+  }
+  return /^[A-Z0-9]{8,}$/.test(id);
+}
+
+function extractCaptureIdFromPayload(resource: Record<string, unknown>): string | undefined {
+  if (resource.id && String(resource.id).startsWith("8")) {
+    return resource.id as string;
+  }
+  if (Array.isArray(resource.captures) && resource.captures.length > 0) {
+    const first = resource.captures[0] as Record<string, unknown> | undefined;
+    if (first && typeof first.id === "string") return first.id;
+  }
+  const purchaseUnits = resource.purchase_units as Array<Record<string, unknown>> | undefined;
+  const payments = purchaseUnits?.[0]?.payments as Record<string, unknown> | undefined;
+  const captures = payments?.captures as Array<Record<string, unknown>> | undefined;
+  if (captures && captures[0] && typeof captures[0].id === "string") {
+    return captures[0].id as string;
+  }
+  return undefined;
+}
+
+function resolvePayPalWebhookStatus(eventType: string, payload: Record<string, unknown>): SupportTransactionStatus {
+  const status = typeof payload.status === "string" ? payload.status : undefined;
+
+  switch (eventType) {
+    case "CHECKOUT.ORDER.APPROVED":
+    case "CHECKOUT.ORDER.COMPLETED":
+      return SupportTransactionStatus.SUCCEEDED;
+    case "CHECKOUT.ORDER.PROCESSING":
+      return SupportTransactionStatus.PROCESSING;
+    case "CHECKOUT.ORDER.VOIDED":
+    case "CHECKOUT.PAYMENT-APPROVAL.REVERSED":
+      return SupportTransactionStatus.CANCELED;
+    case "PAYMENT.CAPTURE.COMPLETED":
+      return SupportTransactionStatus.SUCCEEDED;
+    case "PAYMENT.CAPTURE.PENDING":
+    case "PAYMENT.CAPTURE.IN_PROGRESS":
+      return SupportTransactionStatus.PROCESSING;
+    case "PAYMENT.CAPTURE.DENIED":
+    case "PAYMENT.CAPTURE.FAILED":
+    case "PAYMENT.CAPTURE.EXPIRED":
+      return SupportTransactionStatus.FAILED;
+    case "PAYMENT.CAPTURE.REFUNDED":
+      return SupportTransactionStatus.REFUNDED;
+    case "PAYMENT.CAPTURE.REVERSED":
+      return SupportTransactionStatus.REFUNDED;
+    case "CUSTOMER.DISPUTE.CREATED":
+    case "DISPUTE.CREATED":
+      return SupportTransactionStatus.DISPUTED;
+    default:
+      return status
+        ? status.startsWith("CAPTURE.")
+          ? resolvePayPalCaptureStatus(status.replace(/^CAPTURE\./, ""))
+          : resolvePayPalOrderStatus(status)
+        : SupportTransactionStatus.PROCESSING;
+  }
+}
+
+function extractPayPalFailureReason(resource: Record<string, unknown>): string | undefined {
+  const statusDetails = resource.status_details as Record<string, unknown> | undefined;
+  if (statusDetails) {
+    const reason = statusDetails.reason ?? statusDetails.reason_code ?? statusDetails.status;
+    if (reason) return String(reason);
+  }
+  if (typeof resource.failure_reason === "string") return resource.failure_reason;
+  return undefined;
 }
 
 export async function completeMonerisTestPayment(

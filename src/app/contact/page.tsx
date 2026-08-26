@@ -12,8 +12,8 @@ export default async function ContactPage() {
         <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">Contact</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Contact us</h1>
         <p className="mt-4 text-base leading-8 text-zinc-600">
-          For support questions, privacy requests, refund requests, or business inquiries, send us
-          a message below.
+          For service questions, order inquiries, refund requests, digital delivery issues or
+          business inquiries, send us a message below.
         </p>
       </div>
 
@@ -25,8 +25,8 @@ export default async function ContactPage() {
             <p>Operator: {placeholders.LEGAL_COMPANY_NAME}</p>
             <p>Email: {placeholders.SUPPORT_EMAIL}</p>
             <p>
-              Privacy requests, support questions, refund requests, and business inquiries may be
-              sent through the contact form or email above.
+              Order questions, delivery help, refund requests and business inquiries may be sent
+              through the contact form or email above.
             </p>
           </div>
         </Card>

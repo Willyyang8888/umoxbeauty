@@ -1,6 +1,14 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { SupportStatusCard } from "@/components/support/support-status-card";
+import { QuestionnaireForm } from "@/components/support/questionnaire-form";
+import { Card } from "@/components/ui/card";
+import {
+  SERVICE_SKU_LABEL,
+  skuFromAmount,
+  type ServiceSku
+} from "@/features/support/schema";
+import { formatCurrency, formatDate } from "@/lib/utils";
 import { getPublicTransaction } from "@/server/services/support-service";
 
 export default async function SuccessPage({
@@ -15,12 +23,112 @@ export default async function SuccessPage({
     notFound();
   }
 
+  const sku =
+    (transaction.metadata as { serviceSku?: ServiceSku } | null)?.serviceSku ??
+    skuFromAmount(transaction.amount) ??
+    "STARTER_GUIDE_10";
+  const serviceName = SERVICE_SKU_LABEL[sku];
+
   return (
-    <div className="px-6 py-12">
-      <SupportStatusCard
-        title="Thank you for your support"
-        description="This page reads the final state from the server-side database record rather than trusting a redirect alone."
-        transaction={transaction}
+    <div className="mx-auto max-w-4xl space-y-8 px-6 py-12">
+      <Card className="p-8">
+        <div className="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
+              Order confirmed
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
+              Thank you for your order
+            </h1>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-zinc-600">
+              Your payment has been received. Complete the short questionnaire below so we can
+              prepare your personalized digital beauty service. Your guide, report or
+              consultation will be delivered digitally to the email on file.
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            Paid · One-time
+          </div>
+        </div>
+
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl bg-zinc-50 p-4">
+            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Service
+            </dt>
+            <dd className="mt-2 text-sm font-medium text-ink">{serviceName}</dd>
+          </div>
+          <div className="rounded-2xl bg-zinc-50 p-4">
+            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Amount
+            </dt>
+            <dd className="mt-2 text-sm font-medium text-ink">
+              {formatCurrency(transaction.amount, transaction.currency)}
+            </dd>
+          </div>
+          <div className="rounded-2xl bg-zinc-50 p-4">
+            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Order reference
+            </dt>
+            <dd className="mt-2 text-sm font-medium text-ink">{transaction.publicReference}</dd>
+          </div>
+          <div className="rounded-2xl bg-zinc-50 p-4">
+            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Paid
+            </dt>
+            <dd className="mt-2 text-sm font-medium text-ink">
+              {transaction.paidAt ? formatDate(transaction.paidAt) : formatDate(transaction.createdAt)}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-black/10 bg-white p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Delivery
+            </p>
+            <p className="mt-2 text-sm text-ink">
+              Digital delivery to{" "}
+              <span className="font-medium">
+                {transaction.donorEmail || "the email provided in your questionnaire"}
+              </span>
+            </p>
+          </div>
+          <div className="rounded-2xl border border-black/10 bg-white p-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Payment method
+            </p>
+            <p className="mt-2 text-sm text-ink">
+              {transaction.gateway}
+              {transaction.cardBrand && transaction.cardLast4
+                ? ` · ${transaction.cardBrand} •• ${transaction.cardLast4}`
+                : ""}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/"
+            className="rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink"
+          >
+            Back to homepage
+          </Link>
+          <Link
+            href="/support"
+            className="rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white"
+          >
+            Browse services
+          </Link>
+        </div>
+      </Card>
+
+      <QuestionnaireForm
+        reference={transaction.publicReference}
+        sku={sku}
+        defaultName={transaction.donorName}
+        defaultEmail={transaction.donorEmail}
       />
     </div>
   );

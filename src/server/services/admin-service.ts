@@ -41,6 +41,10 @@ export async function getDashboardMetrics() {
           accumulator.monerisCount += 1;
         }
 
+        if (transaction.gateway === PaymentGatewayName.PAYPAL) {
+          accumulator.paypalCount += 1;
+        }
+
         return accumulator;
       },
       {
@@ -49,7 +53,8 @@ export async function getDashboardMetrics() {
         failedCount: 0,
         processingCount: 0,
         stripeCount: 0,
-        monerisCount: 0
+        monerisCount: 0,
+        paypalCount: 0
       }
     );
 
@@ -74,6 +79,7 @@ export async function getDashboardMetrics() {
       processingCount: 0,
       stripeCount: 0,
       monerisCount: 0,
+      paypalCount: 0,
       refundTotal: 0,
       recentTransactions: [],
       webhookFailures: 0
@@ -263,6 +269,9 @@ export async function saveGatewaySettings(
   const monerisSettings = {
     blocker: "BLOCKED_BY_MONERIS_ACCOUNT_CONFIGURATION"
   };
+  const paypalSettings = {
+    environment: input.environment
+  };
 
   await prisma.$transaction([
     prisma.gatewayConfiguration.upsert({
@@ -295,6 +304,22 @@ export async function saveGatewaySettings(
         isDefault: input.defaultGateway === "MONERIS",
         environment: input.environment,
         nonSensitiveSettings: monerisSettings
+      }
+    }),
+    prisma.gatewayConfiguration.upsert({
+      where: { gateway: PaymentGatewayName.PAYPAL },
+      update: {
+        enabled: input.paypalEnabled,
+        isDefault: input.defaultGateway === "PAYPAL",
+        environment: input.environment,
+        nonSensitiveSettings: paypalSettings
+      },
+      create: {
+        gateway: PaymentGatewayName.PAYPAL,
+        enabled: input.paypalEnabled,
+        isDefault: input.defaultGateway === "PAYPAL",
+        environment: input.environment,
+        nonSensitiveSettings: paypalSettings
       }
     })
   ]);
@@ -421,8 +446,8 @@ export async function exportTransactionsCsv(filters: TransactionFilters = {}) {
     String(transaction.amount),
     transaction.currency,
     transaction.status,
-    csvEscape(transaction.donorName),
-    csvEscape(transaction.donorEmail),
+    transaction.donorName,
+    transaction.donorEmail,
     String(transaction.isAnonymous),
     transaction.cardBrand ?? "",
     transaction.cardLast4 ?? "",

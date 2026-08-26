@@ -43,3 +43,49 @@ export function resolveStripeStatus(status: string): SupportTransactionStatus {
       return "FAILED";
   }
 }
+
+export function resolvePayPalOrderStatus(status: string): SupportTransactionStatus {
+  switch (status?.toUpperCase()) {
+    case "COMPLETED":
+    case "APPROVED":
+      return "SUCCEEDED";
+    case "CREATED":
+    case "SAVED":
+    case "PAYER_ACTION_REQUIRED":
+      return "REQUIRES_PAYMENT";
+    case "PROCESSING":
+      return "PROCESSING";
+    case "CANCELED":
+    case "VOIDED":
+      return "CANCELED";
+    case "FAILED":
+    case "DECLINED":
+    case "EXPIRED":
+      return "FAILED";
+    default:
+      return "FAILED";
+  }
+}
+
+export function resolvePayPalCaptureStatus(status: string): SupportTransactionStatus {
+  switch (status?.toUpperCase()) {
+    case "COMPLETED":
+      return "SUCCEEDED";
+    case "PENDING":
+    case "IN_PROGRESS":
+      return "PROCESSING";
+    case "PARTIALLY_REFUNDED":
+      return "PARTIALLY_REFUNDED";
+    case "REFUNDED":
+      return "REFUNDED";
+    case "CANCELED":
+    case "VOIDED":
+      return "CANCELED";
+    case "FAILED":
+    case "DECLINED":
+    case "EXPIRED":
+      return "FAILED";
+    default:
+      return "FAILED";
+  }
+}

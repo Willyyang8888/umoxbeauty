@@ -10,94 +10,67 @@ export default async function AboutPage() {
     <div className="mx-auto max-w-5xl px-6 py-12">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">About</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">
-          About the Project
-        </h1>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">About Umox Beauty</h1>
         <p className="mt-4 text-base leading-8 text-zinc-600">
-          Umox Beauty is an independently developed beauty recommendation application designed to
-          help users make everyday makeup and beauty decisions more easily and confidently.
+          Umox Beauty is a Canadian digital beauty service platform providing personalized beauty
+          recommendations, digital beauty guides, personalized beauty reports and online beauty
+          consultation services.
         </p>
       </div>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <Card>
-          <p className="text-sm font-semibold text-ink">What Umox Beauty does</p>
+          <p className="text-sm font-semibold text-ink">What Umox Beauty offers</p>
+          <div className="mt-3 space-y-3 text-sm leading-7 text-zinc-600">
+            <p>
+              <strong>Beauty Starter Guide —</strong> a simple digital guide with practical
+              everyday beauty, product category and style recommendations based on your
+              preferences.
+            </p>
+            <p>
+              <strong>Personalized Beauty Report —</strong> a more detailed personalized report
+              covering goals, skin, makeup preferences, current products and style preferences.
+            </p>
+            <p>
+              <strong>Premium AI Beauty Consultation —</strong> our most in-depth service,
+              combining AI-assisted analysis with customized beauty, product, makeup and style
+              recommendations.
+            </p>
+          </div>
+        </Card>
+        <Card>
+          <p className="text-sm font-semibold text-ink">How our services work</p>
+          <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-7 text-zinc-600">
+            <li>Choose the service level that fits your needs.</li>
+            <li>Complete a short questionnaire after purchase (photo upload is optional).</li>
+            <li>
+              Receive your personalized guide, report or consultation digitally by the email
+              address provided with your order.
+            </li>
+          </ol>
+        </Card>
+        <Card>
+          <p className="text-sm font-semibold text-ink">Who operates Umox Beauty</p>
           <p className="mt-3 text-sm leading-7 text-zinc-600">
-            The application is being developed to provide personalized beauty suggestions based on
-            factors such as skin tone, undertone, facial features, personal style, occasion,
-            climate, budget, preferred products, and user feedback.
+            Umox Beauty is operated by the Canadian company {companyName}. All services are
+            delivered digitally as one-time purchases and are billed in Canadian dollars.
           </p>
         </Card>
         <Card>
-          <p className="text-sm font-semibold text-ink">What users may receive</p>
+          <p className="text-sm font-semibold text-ink">Important disclaimer</p>
           <p className="mt-3 text-sm leading-7 text-zinc-600">
-            Users may receive suggestions for complete makeup looks, colour combinations, product
-            categories, and alternative options based on their individual preferences and the
-            products they already own.
+            Umox Beauty provides general beauty, cosmetic and style recommendations. We do not
+            provide medical diagnosis, medical treatment, dermatological advice or prescription
+            guidance. Always consult a qualified healthcare professional for medical questions
+            related to your skin, health or cosmetic use.
           </p>
         </Card>
-        <Card>
-          <p className="text-sm font-semibold text-ink">Who operates the project</p>
-          <p className="mt-3 text-sm leading-7 text-zinc-600">
-            The project is operated and developed by the Canadian company {companyName}, and
-            visitors may voluntarily support the continued development and operation of the
-            application through this official project website.
-          </p>
-        </Card>
-        <Card>
-          <p className="text-sm font-semibold text-ink">Important disclosure</p>
-          <p className="mt-3 text-sm leading-7 text-zinc-600">
-            Support payments are not investments, do not provide ownership or profit-sharing rights,
-            and are not eligible for Canadian charitable donation tax receipts. Umox Beauty provides
-            general beauty, cosmetic, and styling information, not medical or dermatological advice.
-          </p>
-        </Card>
-        <Card>
+        <Card className="md:col-span-2">
           <p className="text-sm font-semibold text-ink">Operator details</p>
           <div className="mt-3 space-y-2 text-sm leading-7 text-zinc-600">
             <p>Legal company name: {placeholders.LEGAL_COMPANY_NAME}</p>
-            <p>Support email: {placeholders.SUPPORT_EMAIL}</p>
+            <p>Customer service email: {placeholders.SUPPORT_EMAIL}</p>
           </div>
-        </Card>
-      </div>
-
-      <div className="mt-10 grid gap-6 lg:grid-cols-2">
-        <Card>
-          <p className="text-sm font-semibold text-ink">Why We Accept Support</p>
-          <div className="mt-3 space-y-3 text-sm leading-7 text-zinc-600">
-            <p>
-              Umox Beauty is being developed as an independent beauty technology project without the
-              resources of a large cosmetics company or established technology platform.
-            </p>
-            <p>
-              Voluntary support helps fund the design, development, testing, infrastructure, and
-              continued improvement of the application.
-            </p>
-            <p>
-              Support allows the project to build useful beauty recommendation tools, improve
-              personalization, expand the product and colour database, and test the application with
-              real users.
-            </p>
-            <p>
-              A contribution is voluntary and does not represent an investment, loan, purchase of
-              company ownership, advance purchase of a product, or promise of financial return.
-            </p>
-          </div>
-        </Card>
-
-        <Card>
-          <p className="text-sm font-semibold text-ink">How Support Is Used</p>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-zinc-600">
-            <li>Product and app development</li>
-            <li>AI and recommendation technology</li>
-            <li>Cloud infrastructure and databases</li>
-            <li>Testing, security and localization</li>
-            <li>Project operating and administrative costs</li>
-          </ul>
-          <p className="mt-4 text-sm leading-7 text-zinc-600">
-            Funds are received and managed by the operator, {companyName}, and are not collected on
-            behalf of third parties or distributed through a public fundraising platform.
-          </p>
         </Card>
       </div>
     </div>

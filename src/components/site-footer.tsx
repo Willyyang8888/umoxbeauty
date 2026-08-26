@@ -9,7 +9,7 @@ const legalLinks = [
   { slug: "payment-policy", label: "Payment Policy" },
   { slug: "refund-policy", label: "Refund Policy" },
   { slug: "cookie-policy", label: "Cookie Policy" },
-  { slug: "funding-disclosure", label: "Funding Disclosure" }
+  { slug: "funding-disclosure", label: "Service Description" }
 ];
 
 export async function SiteFooter() {
@@ -24,8 +24,9 @@ export async function SiteFooter() {
           <div className="max-w-xl">
             <p className="text-sm font-semibold text-ink">{content.siteName}</p>
             <p className="mt-2 text-sm leading-6 text-zinc-600">
-              Umox Beauty is operated by {placeholders.LEGAL_COMPANY_NAME} Support payments are
-              voluntary and are not charitable or tax-deductible donations.
+              Umox Beauty is operated by {placeholders.LEGAL_COMPANY_NAME} and delivers digital
+              beauty services, personalized recommendations and online beauty consultations.
+              Purchases are one-time payments for digital services delivered electronically.
             </p>
           </div>
           {hasMissing ? (

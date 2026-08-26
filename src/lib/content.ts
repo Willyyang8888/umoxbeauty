@@ -19,25 +19,25 @@ export const defaultLegalPlaceholders = {
   SUPPORT_EMAIL: resolveSupportEmail(),
   CONTACT_PHONE: "",
   PROJECT_PURPOSE:
-    "To develop and operate Umox Beauty, an independent beauty recommendation application that helps users make everyday makeup and beauty decisions more easily and confidently.",
+    "To operate Umox Beauty as a digital beauty service platform delivering personalized beauty recommendations, beauty guides, digital beauty reports, and online beauty consultation services to customers across Canada.",
   FUND_USAGE_DESCRIPTION:
-    "Funds may be used for user experience design, application development, AI recommendation services, cloud infrastructure, database services, security, testing, hosting, localization, and related legal, accounting, and administrative costs."
+    "Revenue from digital beauty services is used to operate the Umox Beauty platform, maintain secure payment processing, deliver digital customer services, host recommendation systems, and cover related legal, accounting, and administrative operating costs."
 };
 
 const defaultSiteContent = {
   id: "default-site-content",
   siteName: "Umox Beauty",
-  supportLabel: "Support",
+  supportLabel: "Services",
   defaultCurrency: "CAD",
-  presetAmounts: [1000, 2500, 5000, 10000],
+  presetAmounts: [1000, 2500, 5000],
   legalPlaceholders: defaultLegalPlaceholders,
   homepageContent: {
-    title: "Support the development of Umox Beauty",
+    title: "Personalized Beauty Guidance, Made Simple",
     subtitle:
-      "Umox Beauty is an independently developed beauty recommendation application created to help users make everyday makeup and beauty decisions more easily and confidently."
+      "Get personalized beauty recommendations, digital guides and AI-assisted beauty insights based on your preferences, goals and personal style."
   },
   emailTemplates: {
-    receiptSubject: "Your Umox Beauty support confirmation"
+    receiptSubject: "Your Umox Beauty order confirmation"
   },
   createdAt: new Date(),
   updatedAt: new Date()
