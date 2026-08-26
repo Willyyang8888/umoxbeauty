@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   HelpCircle,
   ChevronDown,
-  Image,
+  Image as ImageIcon,
   Mail
 } from "lucide-react";
 
@@ -284,7 +284,7 @@ export default function HomePage() {
           </div>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
-              <Image className="mt-0.5 h-4 w-4 flex-none text-brand" />
+              <ImageIcon className="mt-0.5 h-4 w-4 flex-none text-brand" />
               <span className="leading-6">
                 Photo upload is always optional. Recommendations work perfectly with text information alone.
               </span>

@@ -150,7 +150,6 @@ function CardPaymentStep(props: {
         <PaymentElement
           options={{
             layout: "tabs",
-            wallets: { link: "never", applePay: "auto", googlePay: "auto" },
             fields: {
               billingDetails: {
                 name: "never",
