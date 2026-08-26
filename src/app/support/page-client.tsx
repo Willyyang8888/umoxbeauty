@@ -38,6 +38,7 @@ export interface ServiceItem {
   icon: typeof FileText;
   description: string;
   bullets: string[];
+  delivery: string;
   cta: string;
 }
 
@@ -56,7 +57,8 @@ const services: ServiceItem[] = [
       "Skin and makeup goals",
       "Style preferences"
     ],
-    cta: "Get Starter Guide — $10"
+    delivery: "Delivery: Within 24 hours. Delivered digitally by email.",
+    cta: "Order Service — $10"
   },
   {
     sku: "PERSONALIZED_REPORT_25",
@@ -75,7 +77,8 @@ const services: ServiceItem[] = [
       "Personal style",
       "Additional notes"
     ],
-    cta: "Get Personalized Report — $25"
+    delivery: "Delivery: Within 1–2 business days. Delivered digitally by email.",
+    cta: "Order Service — $25"
   },
   {
     sku: "PREMIUM_CONSULTATION_50",
@@ -93,7 +96,8 @@ const services: ServiceItem[] = [
       "Ask for product/category recommendations",
       "Ask for makeup/style suggestions"
     ],
-    cta: "Start Consultation — $50"
+    delivery: "Delivery: Within 2–3 business days. Delivered digitally by email.",
+    cta: "Order Service — $50"
   }
 ];
 
@@ -171,6 +175,10 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
                           </li>
                         ))}
                       </ul>
+                      <p className="mt-4 text-sm leading-6 text-zinc-600">
+                        <FileText className="mr-1.5 inline h-4 w-4 -translate-y-0.5 text-zinc-400" />
+                        {svc.delivery}
+                      </p>
                     </div>
                   </div>
                   <div className="flex flex-col items-start gap-3 md:items-end">

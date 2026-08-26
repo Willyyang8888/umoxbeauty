@@ -52,8 +52,8 @@ const services = [
       "Skin and makeup goals",
       "Style preferences"
     ],
-    delivery: "Digital beauty guide delivered online.",
-    cta: "Get Starter Guide — $10"
+    delivery: "Delivery: Within 24 hours. Delivered digitally by email.",
+    cta: "Order Service — $10"
   },
   {
     icon: ClipboardList,
@@ -73,8 +73,8 @@ const services = [
       "Personal style and additional notes",
       "Photo upload (optional) for enhanced recommendations"
     ],
-    delivery: "Personalized digital beauty report with recommendations and practical suggestions.",
-    cta: "Get Personalized Report — $25"
+    delivery: "Delivery: Within 1–2 business days. Delivered digitally by email.",
+    cta: "Order Service — $25"
   },
   {
     icon: UserCheck,
@@ -92,8 +92,8 @@ const services = [
       "Makeup and style suggestions desired",
       "Photo upload (optional) for deeper personalization"
     ],
-    delivery: "A detailed personalized consultation and digital recommendation report.",
-    cta: "Start Consultation — $50"
+    delivery: "Delivery: Within 2–3 business days. Delivered digitally by email.",
+    cta: "Order Service — $50"
   }
 ];
 
@@ -105,21 +105,21 @@ const howItWorks = [
   },
   {
     step: "02",
-    title: "Tell Us About Yourself",
-    body: "Complete a short questionnaire and optionally upload photos."
+    title: "Submit Your Information",
+    body: "Complete a short questionnaire after purchase and optionally upload photos."
   },
   {
     step: "03",
-    title: "Receive Your Recommendations",
-    body: "Receive your personalized digital beauty guide or consultation online."
+    title: "Receive by Email",
+    body: "Your personalized guide, report or consultation is prepared and delivered digitally by email within the stated delivery window."
   }
 ];
 
 const trustStrip = [
   { icon: Shield, label: "Operated by a Canadian company" },
   { icon: Lock, label: "Secure payment processing" },
-  { icon: CreditCard, label: "One-time payment only" },
-  { icon: Mail, label: "Digital delivery to your email" }
+  { icon: CreditCard, label: "One-time purchase only" },
+  { icon: Mail, label: "Digital delivery by email" }
 ];
 
 const faqs = [
@@ -132,8 +132,16 @@ const faqs = [
     a: "No. All current services are one-time purchases."
   },
   {
+    q: "How long does delivery take?",
+    a: "Beauty Starter Guide: within 24 hours. Personalized Beauty Report: within 1–2 business days. Premium AI Beauty Consultation: within 2–3 business days. All services are delivered digitally by email."
+  },
+  {
     q: "How will I receive my service?",
-    a: "Your personalized guide, report or consultation will be delivered digitally to the email address provided with your order."
+    a: "Your personalized guide, report or consultation will be delivered digitally to the email address provided with your order within the stated delivery window."
+  },
+  {
+    q: "What payment methods can I use?",
+    a: "Secure online payment options will be available at checkout. You may pay securely online using available credit or debit card payment options. Thank you for your patience while we update our checkout system."
   },
   {
     q: "Are recommendations medical advice?",
@@ -292,7 +300,7 @@ export default function HomePage() {
             <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
               <CreditCard className="mt-0.5 h-4 w-4 flex-none text-brand" />
               <span className="leading-6">
-                One-time payment only. Accepted methods include credit card, debit card, Stripe, PayPal and additional payment processors.
+                Pay securely online using available credit or debit card payment options. Accepted processors may change; please see the payment policy for details.
               </span>
             </div>
           </div>

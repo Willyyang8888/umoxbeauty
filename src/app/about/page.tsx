@@ -12,9 +12,11 @@ export default async function AboutPage() {
         <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">About</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">About Umox Beauty</h1>
         <p className="mt-4 text-base leading-8 text-zinc-600">
-          Umox Beauty is a Canadian digital beauty service platform providing personalized beauty
-          recommendations, digital beauty guides, personalized beauty reports and online beauty
-          consultation services.
+          Umox Beauty is a commercial online digital beauty service business operated by a
+          Canadian company. Umox Beauty provides personalized digital beauty guides, reports and
+          AI-assisted beauty consultation services directly to customers. Revenue from these
+          services supports the ongoing delivery, improvement and operation of our digital
+          services.
         </p>
       </div>
 
