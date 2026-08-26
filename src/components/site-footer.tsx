@@ -9,7 +9,7 @@ const legalLinks = [
   { slug: "payment-policy", label: "Payment Policy" },
   { slug: "refund-policy", label: "Refund Policy" },
   { slug: "cookie-policy", label: "Cookie Policy" },
-  { slug: "funding-disclosure", label: "Service Description" }
+  { slug: "service-description", label: "Service Description" }
 ];
 
 export async function SiteFooter() {

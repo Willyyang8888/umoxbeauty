@@ -57,7 +57,7 @@ const services: ServiceItem[] = [
       "Skin and makeup goals",
       "Style preferences"
     ],
-    delivery: "Delivery: Within 24 hours. Delivered digitally by email.",
+    delivery: "Delivery: Within 2–4 hours. Delivered digitally by email.",
     cta: "Order Service — $10"
   },
   {
@@ -77,7 +77,7 @@ const services: ServiceItem[] = [
       "Personal style",
       "Additional notes"
     ],
-    delivery: "Delivery: Within 1–2 business days. Delivered digitally by email.",
+    delivery: "Delivery: Within 24–36 hours. Delivered digitally by email.",
     cta: "Order Service — $25"
   },
   {
@@ -96,7 +96,7 @@ const services: ServiceItem[] = [
       "Ask for product/category recommendations",
       "Ask for makeup/style suggestions"
     ],
-    delivery: "Delivery: Within 2–3 business days. Delivered digitally by email.",
+    delivery: "Delivery: Within 36–48 hours. Delivered digitally by email.",
     cta: "Order Service — $50"
   }
 ];

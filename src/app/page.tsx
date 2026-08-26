@@ -52,7 +52,7 @@ const services = [
       "Skin and makeup goals",
       "Style preferences"
     ],
-    delivery: "Delivery: Within 24 hours. Delivered digitally by email.",
+    delivery: "Delivery: Within 2–4 hours. Delivered digitally by email.",
     cta: "Order Service — $10"
   },
   {
@@ -73,7 +73,7 @@ const services = [
       "Personal style and additional notes",
       "Photo upload (optional) for enhanced recommendations"
     ],
-    delivery: "Delivery: Within 1–2 business days. Delivered digitally by email.",
+    delivery: "Delivery: Within 24–36 hours. Delivered digitally by email.",
     cta: "Order Service — $25"
   },
   {
@@ -92,7 +92,7 @@ const services = [
       "Makeup and style suggestions desired",
       "Photo upload (optional) for deeper personalization"
     ],
-    delivery: "Delivery: Within 2–3 business days. Delivered digitally by email.",
+    delivery: "Delivery: Within 36–48 hours. Delivered digitally by email.",
     cta: "Order Service — $50"
   }
 ];
@@ -133,7 +133,7 @@ const faqs = [
   },
   {
     q: "How long does delivery take?",
-    a: "Beauty Starter Guide: within 24 hours. Personalized Beauty Report: within 1–2 business days. Premium AI Beauty Consultation: within 2–3 business days. All services are delivered digitally by email."
+    a: "Beauty Starter Guide: within 2–4 hours. Personalized Beauty Report: within 24–36 hours. Premium AI Beauty Consultation: within 36–48 hours. All services are delivered digitally by email."
   },
   {
     q: "How will I receive my service?",

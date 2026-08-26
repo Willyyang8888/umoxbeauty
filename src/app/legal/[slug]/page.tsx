@@ -1,4 +1,4 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 import { Card } from "@/components/ui/card";
 import { defaultLegalPlaceholders, getSiteContent, hasMissingLegalPlaceholders } from "@/lib/content";
@@ -75,14 +75,14 @@ const legalContent: Record<string, { title: string; body: string[] }> = {
       "If optional cookies or analytics tools are added in the future, this policy should be updated to explain what is used, why it is used, and what choices users have."
     ]
   },
-  "funding-disclosure": {
+  "service-description": {
     title: "Service Description",
     body: [
       "Umox Beauty is a commercial online digital beauty service business operated by [LEGAL_COMPANY_NAME].",
       STANDARD_BUSINESS_DESCRIPTION,
+      "UMOX Beauty provides personalized digital beauty guides, reports and AI-assisted beauty consultation services directly to customers. Revenue from these services is used to deliver, operate, maintain and improve these digital services.",
       "Payments made through this website purchase digital beauty services offered directly by Umox Beauty. Revenue is received and controlled by [LEGAL_COMPANY_NAME] and is not collected on behalf of third-party campaign creators, charities, public fundraising platforms, or unrelated beneficiaries.",
       "A payment made through this website is a one-time purchase of a digital beauty service, guide, report, or consultation. It does not create equity, profit-sharing rights, debt, repayment rights, ownership interests, or any contractual entitlement to unrelated future products or financial returns unless expressly stated elsewhere in writing.",
-      "Current service purpose: [PROJECT_PURPOSE] Service operations: [FUND_USAGE_DESCRIPTION]",
       "Each service is delivered digitally by email within the delivery window stated on the service purchased. Payments are not charitable or tax-deductible donations, and no Canadian charitable tax receipt is issued.",
       "Public questions about orders, service delivery, privacy, or refunds may be directed to [SUPPORT_EMAIL] or through the contact page."
     ]
@@ -95,6 +95,11 @@ export default async function LegalPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  if (slug === "funding-disclosure") {
+    redirect("/legal/service-description");
+  }
+
   const page = legalContent[slug];
 
   if (!page) {
