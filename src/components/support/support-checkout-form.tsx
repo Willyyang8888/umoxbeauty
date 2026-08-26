@@ -149,24 +149,7 @@ function CardPaymentStep(props: {
       <div className="rounded-2xl border border-black/10 bg-white p-5">
         <PaymentElement
           options={{
-            layout: "tabs",
-            fields: {
-              billingDetails: {
-                name: "never",
-                email: "never",
-                phone: "never",
-                address: {
-                  country: "never",
-                  postalCode: "never"
-                }
-              }
-            },
-            defaultValues: {
-              billingDetails: {
-                name: props.formData.donorName || undefined,
-                email: props.formData.donorEmail || undefined
-              }
-            }
+            layout: "tabs"
           }}
         />
       </div>
