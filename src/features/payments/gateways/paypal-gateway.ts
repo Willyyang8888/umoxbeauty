@@ -157,7 +157,7 @@ export class PayPalGateway implements PaymentGateway {
       purchase_units: [
         {
           reference_id: input.transactionId,
-          description: `Support payment ${input.publicReference}`,
+          description: `Umox Beauty service purchase ${input.publicReference}`,
           custom_id: input.transactionId,
           invoice_id: input.publicReference,
           amount: {
@@ -166,7 +166,7 @@ export class PayPalGateway implements PaymentGateway {
           },
           shipping: {
             name: {
-              full_name: donorName
+              full_name: customerName
             },
             address: {
               address_line_1: "595 Burrard St",
@@ -179,7 +179,7 @@ export class PayPalGateway implements PaymentGateway {
           payee: env.PAYPAL_MERCHANT_ID
             ? { merchant_id: env.PAYPAL_MERCHANT_ID }
             : undefined,
-          soft_descriptor: "UMOX SUPPORT"
+          soft_descriptor: "UMOX BEAUTY"
         }
       ],
       payer: {
