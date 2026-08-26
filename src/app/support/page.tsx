@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Shield, Lock, CreditCard, ArrowLeft, CheckCircle2, FileText, ReportSearch, UserCheck, Mail } from "lucide-react";
+import { Shield, Lock, CreditCard, ArrowLeft, CheckCircle2, FileText, ClipboardList, UserCheck, Mail } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { SupportCheckoutForm } from "@/components/support/support-checkout-form";
@@ -49,7 +49,7 @@ const services: Array<{
     price: "CA$25",
     amountCents: 2_500,
     tagline: "One-time personalized report",
-    icon: ReportSearch,
+    icon: ClipboardList,
     description:
       "Receive a more detailed personalized beauty report based on information you provide about yourself.",
     bullets: [
