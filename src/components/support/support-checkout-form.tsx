@@ -22,7 +22,7 @@ import {
 
 type SupportCheckoutFormProps = {
   presetAmounts: number[];
-  initialGateway: PaymentGatewayName;
+  initialGateway?: PaymentGatewayName;
   minAmountCents: number;
   maxAmountCents: number;
 };

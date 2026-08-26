@@ -12,6 +12,7 @@ import {
   UserCheck,
   Mail
 } from "lucide-react";
+import type { PaymentGatewayName } from "@prisma/client";
 
 import { Card } from "@/components/ui/card";
 import { SupportCheckoutForm } from "@/components/support/support-checkout-form";
@@ -98,7 +99,7 @@ const services: ServiceItem[] = [
 
 export interface ServicesCheckoutClientProps {
   presetAmounts: number[];
-  initialGateway?: string | null;
+  initialGateway?: PaymentGatewayName;
   minAmountCents: number;
   maxAmountCents: number;
   anyGatewayReady: boolean;
@@ -208,7 +209,7 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
           {props.anyGatewayReady ? (
             <SupportCheckoutForm
               presetAmounts={props.presetAmounts}
-              initialGateway={props.initialGateway ?? undefined}
+              initialGateway={props.initialGateway}
               minAmountCents={props.minAmountCents}
               maxAmountCents={props.maxAmountCents}
             />
