@@ -142,7 +142,7 @@ function CardPaymentStep(props: {
           <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand">
             Secure processing
           </span>{" "}
-          Pay securely online using available credit or debit card payment options.
+          Secure online payments are processed by Helcim. Credit and debit card payments available.
         </p>
       </div>
 

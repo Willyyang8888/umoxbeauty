@@ -6,6 +6,7 @@ import {
   Lock,
   CreditCard,
   ArrowLeft,
+  ArrowRight,
   CheckCircle2,
   FileText,
   ClipboardList,
@@ -40,6 +41,7 @@ export interface ServiceItem {
   bullets: string[];
   delivery: string;
   cta: string;
+  helcimUrl: string;
 }
 
 const services: ServiceItem[] = [
@@ -58,7 +60,9 @@ const services: ServiceItem[] = [
       "Style preferences"
     ],
     delivery: "Delivery: Within 2–4 hours. Delivered digitally by email.",
-    cta: "Order Service — $10"
+    cta: "Get Starter Guide — CA$10",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=a946759514cb28d14a4720&itemSKU1=Beauty+Starter+Guide&itemDescription1=Personalized+digital+beauty+guide+with+practical+beauty%2C+product%2C+makeup+and+style+recommendations.&itemQuantity1=1&itemPrice1=10&amountHash=abc942199fc1e9e7d97c5e3de623cb601f18b7bf9dc6dbefd91456423d61c4f5&itemPriceHash1=abc942199fc1e9e7d97c5e3de623cb601f18b7bf9dc6dbefd91456423d61c4f5"
   },
   {
     sku: "PERSONALIZED_REPORT_25",
@@ -78,7 +82,9 @@ const services: ServiceItem[] = [
       "Additional notes"
     ],
     delivery: "Delivery: Within 24–36 hours. Delivered digitally by email.",
-    cta: "Order Service — $25"
+    cta: "Get Personalized Report — CA$25",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=7f2d945acba48d32190f67&itemSKU1=UMOX-PBR-25&itemDescription1=Personalized+digital+beauty+report+based+on+the+customer%27s+preferences%2C+goals%2C+current+products+and+optional+photo+submission%2C+with+tailored+beauty%2C+product%2C+makeup+and+style+recommendations.&itemQuantity1=1&itemPrice1=25&amountHash=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52&itemPriceHash1=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52"
   },
   {
     sku: "PREMIUM_CONSULTATION_50",
@@ -97,7 +103,9 @@ const services: ServiceItem[] = [
       "Ask for makeup/style suggestions"
     ],
     delivery: "Delivery: Within 36–48 hours. Delivered digitally by email.",
-    cta: "Order Service — $50"
+    cta: "Start Consultation — CA$50",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=58a871e1adff85ffe3496f&itemSKU1=UMOX-PABC-50&itemDescription1=One-time+personalized+AI-assisted+beauty+consultation+with+detailed+beauty%2C+product%2C+makeup+and+style+recommendations+based+on+the+customer%27s+goals%2C+preferences%2C+questions+and+optional+photo+submission.&itemQuantity1=1&itemPrice1=50&amountHash=a99210875f112a6e8ab130a4a4fb700a903c05dfe49bc3c4ec22ce3827cb20be&itemPriceHash1=a99210875f112a6e8ab130a4a4fb700a903c05dfe49bc3c4ec22ce3827cb20be"
   }
 ];
 
@@ -186,25 +194,12 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
                       {svc.price}
                     </p>
                     <a
-                      href="#service-form"
-                      className="inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-ink hover:bg-zinc-50"
-                      onClick={(e) => {
-                        const params = new URLSearchParams(window.location.search);
-                        params.set("sku", svc.sku);
-                        window.history.replaceState({}, "", `?${params.toString()}`);
-                        window.dispatchEvent(
-                          new CustomEvent("umox:select-sku", {
-                            detail: { sku: svc.sku, amount: svc.amountCents }
-                          })
-                        );
-                        const form = document.getElementById("service-form");
-                        if (form) {
-                          e.preventDefault();
-                          form.scrollIntoView({ behavior: "smooth", block: "start" });
-                        }
-                      }}
+                      href={svc.helcimUrl}
+                      rel="noopener"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white"
                     >
                       {svc.cta}
+                      <ArrowRight className="h-4 w-4" />
                     </a>
                   </div>
                 </div>

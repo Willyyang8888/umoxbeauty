@@ -53,7 +53,9 @@ const services = [
       "Style preferences"
     ],
     delivery: "Delivery: Within 2–4 hours. Delivered digitally by email.",
-    cta: "Order Service — $10"
+    cta: "Get Starter Guide — CA$10",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=a946759514cb28d14a4720&itemSKU1=Beauty+Starter+Guide&itemDescription1=Personalized+digital+beauty+guide+with+practical+beauty%2C+product%2C+makeup+and+style+recommendations.&itemQuantity1=1&itemPrice1=10&amountHash=abc942199fc1e9e7d97c5e3de623cb601f18b7bf9dc6dbefd91456423d61c4f5&itemPriceHash1=abc942199fc1e9e7d97c5e3de623cb601f18b7bf9dc6dbefd91456423d61c4f5"
   },
   {
     icon: ClipboardList,
@@ -74,7 +76,9 @@ const services = [
       "Photo upload (optional) for enhanced recommendations"
     ],
     delivery: "Delivery: Within 24–36 hours. Delivered digitally by email.",
-    cta: "Order Service — $25"
+    cta: "Get Personalized Report — CA$25",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=7f2d945acba48d32190f67&itemSKU1=UMOX-PBR-25&itemDescription1=Personalized+digital+beauty+report+based+on+the+customer%27s+preferences%2C+goals%2C+current+products+and+optional+photo+submission%2C+with+tailored+beauty%2C+product%2C+makeup+and+style+recommendations.&itemQuantity1=1&itemPrice1=25&amountHash=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52&itemPriceHash1=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52"
   },
   {
     icon: UserCheck,
@@ -93,7 +97,9 @@ const services = [
       "Photo upload (optional) for deeper personalization"
     ],
     delivery: "Delivery: Within 36–48 hours. Delivered digitally by email.",
-    cta: "Order Service — $50"
+    cta: "Start Consultation — CA$50",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=58a871e1adff85ffe3496f&itemSKU1=UMOX-PABC-50&itemDescription1=One-time+personalized+AI-assisted+beauty+consultation+with+detailed+beauty%2C+product%2C+makeup+and+style+recommendations+based+on+the+customer%27s+goals%2C+preferences%2C+questions+and+optional+photo+submission.&itemQuantity1=1&itemPrice1=50&amountHash=a99210875f112a6e8ab130a4a4fb700a903c05dfe49bc3c4ec22ce3827cb20be&itemPriceHash1=a99210875f112a6e8ab130a4a4fb700a903c05dfe49bc3c4ec22ce3827cb20be"
   }
 ];
 
@@ -141,7 +147,7 @@ const faqs = [
   },
   {
     q: "What payment methods can I use?",
-    a: "Secure online payment options will be available at checkout. You may pay securely online using available credit or debit card payment options. Thank you for your patience while we update our checkout system."
+    a: "Secure online payments are processed by Helcim. You may pay securely online using credit or debit card payment options at checkout."
   },
   {
     q: "Are recommendations medical advice?",
@@ -257,13 +263,14 @@ export default function HomePage() {
                 <FileText className="mt-0.5 h-4 w-4 flex-none text-zinc-400" />
                 <span className="leading-6">{svc.delivery}</span>
               </div>
-              <Link
-                href={`/support#sku-${svc.sku}`}
+              <a
+                href={svc.helcimUrl}
                 className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white"
+                rel="noopener"
               >
                 {svc.cta}
                 <ArrowRight className="h-4 w-4" />
-              </Link>
+              </a>
             </Card>
           ))}
         </div>
@@ -300,7 +307,7 @@ export default function HomePage() {
             <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
               <CreditCard className="mt-0.5 h-4 w-4 flex-none text-brand" />
               <span className="leading-6">
-                Pay securely online using available credit or debit card payment options. Accepted processors may change; please see the payment policy for details.
+                Secure online payments are processed by Helcim. Credit and debit card payments available.
               </span>
             </div>
           </div>
