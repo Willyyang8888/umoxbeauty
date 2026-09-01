@@ -4,87 +4,94 @@ import { Card } from "@/components/ui/card";
 import { defaultLegalPlaceholders, getSiteContent, hasMissingLegalPlaceholders } from "@/lib/content";
 import { isProductionLikeEnvironment } from "@/lib/release-readiness";
 
-const LAST_UPDATED = "August 25, 2026";
+const LAST_UPDATED = "August 26, 2026";
 
 const STANDARD_BUSINESS_DESCRIPTION =
-  "UMOX Beauty provides personalized digital beauty guides, reports and AI-assisted beauty consultation services directly to customers. Revenue from these services supports the ongoing delivery, improvement and operation of our digital services.";
+  "MOK Image provides custom AI-assisted product photography and commercial product image services directly to customers. Revenue from these services supports the ongoing delivery, improvement and operation of our commercial imagery platform.";
 
 const legalContent: Record<string, { title: string; body: string[] }> = {
-  "terms-of-use": {
-    title: "Terms of Use",
+  "terms-of-service": {
+    title: "Terms of Service",
     body: [
-      "This website is operated by [LEGAL_COMPANY_NAME], business number [BUSINESS_NUMBER], with a public business address at [REGISTERED_ADDRESS]. Umox Beauty is a commercial online digital beauty service business that sells digital beauty services directly to customers.",
+      "This website is operated by [LEGAL_COMPANY_NAME], business number [BUSINESS_NUMBER], with a public business address at [REGISTERED_ADDRESS]. MOK Image is a commercial online service business that provides custom AI-assisted product photography and commercial product image services directly to customers.",
       STANDARD_BUSINESS_DESCRIPTION,
-      "By using this website, you agree to provide accurate information, use the service lawfully, and avoid fraudulent, abusive, or unauthorized payment activity.",
-      "Payments made through this website are one-time payments for digital beauty services delivered electronically. They do not create equity, profit-sharing rights, repayment rights, or any ownership interest in the operator or the Umox Beauty project.",
-      "The operator may suspend access, cancel transactions, decline order submissions, or limit use of the website where fraud, abuse, legal non-compliance, security concerns, or payment processor restrictions apply.",
+      "MOK Image provides custom AI-assisted product photography and commercial product image creation services for business and commercial use. Each service is delivered as digital image files based on materials and instructions provided by the customer.",
+      "Customers represent and warrant that they own, or have all necessary rights, licenses and permissions to use, any product photographs, logos, brand assets, reference images and other materials uploaded or submitted to MOK Image for the creation of deliverables. Customers are solely responsible for ensuring their source materials do not infringe the intellectual property or privacy rights of any third party.",
+      "All image output produced by MOK Image is AI-assisted and may require professional review and interpretation. Every final deliverable passes through a quality control review process before digital delivery to the customer.",
+      "Delivery times stated on service descriptions, order confirmations or the MOK Image website are estimates and target timelines only. They are not absolute guarantees. Delivery may be delayed due to file quality, request complexity, revision volume, technical issues or third-party factors beyond our reasonable control.",
+      "Customers may not use MOK Image services to create, process or distribute content that is unlawful, infringing, defamatory, deceptive, harmful, misleading, pornographic, discriminatory, or that violates any applicable law, regulation or third-party right. Prohibited uses include, without limitation, content that infringes trademarks, copyrights, trade secrets, publicity rights or privacy rights.",
+      "Upon full payment and final digital delivery of the ordered images, MOK Image grants to the customer a non-exclusive, worldwide, commercial-use license to use, reproduce, distribute and display the final delivered images for the customer's own internal and external business purposes. This license is subject to (a) the customer's continuing ownership or lawful right to use any source materials incorporated into the deliverable, and (b) all applicable laws, industry standards and third-party rights. Title to and ownership of MOK Image's proprietary methods, workflow, platform and pre-existing assets remain with MOK Image.",
+      "By using this website and MOK Image services, customers agree to provide accurate order information, use the service lawfully, and avoid fraudulent, abusive, or unauthorized payment activity.",
+      "Payments made through this website are one-time payments for custom commercial imagery services delivered electronically. They do not create equity, profit-sharing rights, repayment rights, or any ownership interest in the operator or the MOK Image platform.",
+      "The operator may suspend access, cancel transactions, decline order submissions, or limit use of the website or services where fraud, abuse, legal non-compliance, security concerns, or payment processor restrictions apply.",
       "Questions about these terms may be directed to [SUPPORT_EMAIL] or through the contact page."
     ]
   },
   "privacy-policy": {
     title: "Privacy Policy",
     body: [
-      "Umox Beauty is a commercial online digital beauty service business operated by [LEGAL_COMPANY_NAME]. This privacy policy describes how personal information is collected, used and protected when you purchase and receive our digital beauty services.",
+      "MOK Image is a commercial online product photography and commercial imagery service operated by [LEGAL_COMPANY_NAME]. This privacy policy describes how personal information is collected, used, retained and protected when you purchase and receive our custom AI-assisted product image services.",
       STANDARD_BUSINESS_DESCRIPTION,
-      "The site collects only the information reasonably needed to process orders, deliver digital beauty services, communicate with customers, operate the business, maintain security, and meet legal or payment compliance requirements. This may include name, email, amount, order notes, questionnaire responses, transaction references, and permitted payment summaries.",
-      "Card details are handled by approved third-party payment providers. The operator does not store full card numbers or CVV values on its own servers.",
-      "The site does not request SIN, government identity documents, or other unnecessary personal information for ordinary digital service orders.",
-      "Submitted information may be used for order processing, service delivery, receipts, customer service, fraud review, refund review, internal reporting, and legal compliance.",
+      "The site collects only the information reasonably needed to process orders, deliver custom commercial imagery services, communicate with customers, operate the business, maintain security, and meet legal or payment compliance requirements.",
+      "This information may include: customer name and email address, order details and service selections, any messages or notes provided with an order, uploaded product images, reference images, logos and brand assets, payment status and permitted payment summaries, and technical or security data such as IP address, device information and session identifiers used for fraud prevention, security and service reliability.",
+      "Payment card data, including card numbers and CVV values, is handled directly by approved third-party payment processors at checkout. MOK Image does not store full card numbers or CVV values on its own servers.",
+      "Submitted information may be used for order processing, service delivery, production of the requested commercial imagery, receipts, customer service, revision handling, fraud review, refund review, internal reporting, legal compliance, and security protection of the platform.",
       "",
-      "### Photo Upload and Image Processing",
-      "Photo upload is optional. Customers can receive the service without uploading a photo.",
-      "Uploaded photos are used only to provide the personalized beauty service requested by the customer.",
-      "Photos may be processed using technology or AI tools used to produce the requested recommendations, if applicable.",
-      "Photos are not sold to third parties.",
-      "Photos are not used for biometric identification or identity verification.",
-      "Customers may request deletion of their uploaded photos and related personal information by contacting UMOX Beauty at [SUPPORT_EMAIL] or through the contact page.",
+      "### Product Image Upload and Processing",
+      "Uploading product photographs, reference images, logos and brand assets is required for customers who wish to receive custom commercial imagery tailored to their products and brand. These uploaded files are used solely to create the commercial images requested by the customer as part of the ordered service.",
+      "Uploaded product images and reference materials may be processed using AI-assisted tools and workflows owned or licensed by MOK Image, for the sole purpose of producing the customer's requested deliverables.",
+      "Uploaded files and any personal information associated with them are not sold, licensed or shared with third parties for any purpose unrelated to the delivery of the ordered service.",
+      "Uploaded product images and related personal information are not used for biometric identification, identity verification, facial recognition, or any purpose other than producing the customer's requested commercial imagery.",
+      "Customers may request deletion of their uploaded product images, reference files and related personal information by contacting MOK Image at [SUPPORT_EMAIL] or through the contact page. Deletion requests will be processed within a reasonable timeframe, subject to any applicable legal or accounting retention requirements.",
       "",
-      "Privacy requests, correction requests, or deletion requests may be sent to [SUPPORT_EMAIL] or by using the contact page."
-    ]
-  },
-  "payment-policy": {
-    title: "Payment Policy",
-    body: [
-      STANDARD_BUSINESS_DESCRIPTION,
-      "This website accepts one-time payments for digital beauty services offered by Umox Beauty. Payments are processed in Canadian dollars unless another currency is clearly presented at checkout.",
-      "Secure online payment options will be available at checkout. Card details are handled by approved third-party payment providers. The operator does not store full card numbers or CVV values on its own servers.",
-      "A payment is not treated as successful solely because a customer is redirected back to the website. Final payment status is determined by the operator's server-side records and verified payment processor notifications, including webhooks where applicable.",
-      "Minimum and maximum payment amounts are enforced server-side. The operator may decline, cancel, or review a payment attempt where fraud, abuse, technical error, sanctions screening, card issuer restrictions, or payment processor requirements apply.",
-      "All services are delivered digitally by email within the delivery window stated on the service purchased. They are not charitable, tax-deductible donations, and no Canadian charitable tax receipt is issued."
+      "Customer files and order records are retained for as long as reasonably necessary to deliver the ordered service, handle revisions, process refunds, comply with legal obligations, resolve disputes, and enforce our agreements. After this period, files may be securely deleted or anonymized.",
+      "Privacy requests, access requests, correction requests, or deletion requests may be sent to [SUPPORT_EMAIL] or by using the contact page. Customers also have the right to contact their local data protection authority regarding any concerns."
     ]
   },
   "refund-policy": {
-    title: "Refund Policy",
+    title: "Refund & Cancellation Policy",
     body: [
-      "Order payments are one-time purchases for digital beauty services delivered online by Umox Beauty. Refunds are reviewed case by case and are not automatically guaranteed in every situation.",
+      "Order payments are one-time purchases for custom AI-assisted product photography and commercial image services delivered online by MOK Image. Refunds are reviewed case by case and are not automatically guaranteed in every situation.",
       STANDARD_BUSINESS_DESCRIPTION,
-      "Refund requests are reviewed according to the operator's policy, payment processor rules, transaction records, and the circumstances of the request.",
-      "Where appropriate, the operator may issue a full or partial refund for reasons such as duplicate payments, technical processing errors, unauthorized transactions, failure to deliver the purchased service within the stated delivery window, or other exceptional cases.",
+      "",
+      "### Before Production Begins",
+      "If a customer requests cancellation before production has started on their order, the customer is eligible for a full refund of the amount paid. Production is considered to have begun when MOK Image has confirmed order acceptance and started processing, reviewing or working on the customer's uploaded materials or service request.",
+      "",
+      "### After Production Has Started",
+      "If a customer requests cancellation or refund after production has started but before final digital delivery, the refund will be calculated based on the proportion of work completed at the time of the request. Alternatively, and where reasonable, MOK Image may offer a redo or revision path in place of a refund. The final decision on the appropriate remedy will be communicated to the customer in writing.",
+      "",
+      "### After Final Digital Delivery",
+      "Once final image deliverables have been digitally delivered to the customer, no automatic full refund is provided. Dissatisfaction with delivered imagery that requires reasonable edits or adjustments must be addressed through the MOK Image revision process, not through an automatic full refund request. Revision eligibility depends on the service tier purchased.",
+      "",
+      "Duplicate payments, technical processing errors, unauthorized transactions, or other exceptional cases may be considered for a full or partial refund at the reasonable discretion of MOK Image, consistent with applicable law and payment processor rules.",
       "Refund requests may be submitted through our Contact page. Please include the email address used for the payment and the approximate payment date, amount, and order reference.",
       "Approved refunds are sent back to the original payment method whenever the payment processor allows it, and refund timing may depend on the card issuer or payment provider.",
-      "Questions about refunds should be directed to [SUPPORT_EMAIL] or through the contact page."
+      "This Refund & Cancellation Policy does not affect any statutory or consumer rights that apply to you under applicable law, and such rights remain fully enforceable.",
+      "Questions about refunds or cancellations should be directed to [SUPPORT_EMAIL] or through the contact page."
     ]
   },
-  "cookie-policy": {
-    title: "Cookie Policy",
+  "revision-policy": {
+    title: "Revision Policy",
     body: [
-      "This website uses essential cookies and similar technologies that are necessary for core site functions such as security, fraud prevention, session handling, payment workflows, and administrator authentication.",
+      "MOK Image offers revision rounds as part of each paid service tier. Revisions are intended to refine and adjust delivered imagery within the original visual direction and product scope of the order.",
       STANDARD_BUSINESS_DESCRIPTION,
-      "These essential technologies help the operator keep the website available, protect payment and account workflows, and remember limited session state needed for secure operation.",
-      "The operator aims to minimize optional tracking. Non-essential analytics, advertising, or marketing cookies should not be enabled without appropriate disclosure and, where legally required, user consent.",
-      "If optional cookies or analytics tools are added in the future, this policy should be updated to explain what is used, why it is used, and what choices users have."
-    ]
-  },
-  "service-description": {
-    title: "Service Description",
-    body: [
-      "Umox Beauty is a commercial online digital beauty service business operated by [LEGAL_COMPANY_NAME].",
-      STANDARD_BUSINESS_DESCRIPTION,
-      "UMOX Beauty provides personalized digital beauty guides, reports and AI-assisted beauty consultation services directly to customers. Revenue from these services is used to deliver, operate, maintain and improve these digital services.",
-      "Payments made through this website purchase digital beauty services offered directly by Umox Beauty. Revenue is received and controlled by [LEGAL_COMPANY_NAME] and is not collected on behalf of third-party campaign creators, charities, public fundraising platforms, or unrelated beneficiaries.",
-      "A payment made through this website is a one-time purchase of a digital beauty service, guide, report, or consultation. It does not create equity, profit-sharing rights, debt, repayment rights, ownership interests, or any contractual entitlement to unrelated future products or financial returns unless expressly stated elsewhere in writing.",
-      "Each service is delivered digitally by email within the delivery window stated on the service purchased. Payments are not charitable or tax-deductible donations, and no Canadian charitable tax receipt is issued.",
-      "Public questions about orders, service delivery, privacy, or refunds may be directed to [SUPPORT_EMAIL] or through the contact page."
+      "",
+      "### Included Revision Rounds by Service Tier",
+      "Starter Package: includes 2 (two) rounds of revisions per order.",
+      "Growth Package: includes 3 (three) rounds of revisions per order.",
+      "Campaign Package: includes 5 (five) rounds of revisions per order.",
+      "Free Preview orders do not include any revisions. A Free Preview is provided as-is, and any further changes or follow-up work must be purchased as a separate paid service.",
+      "",
+      "### What Counts as a Revision",
+      "A revision is a reasonable, targeted adjustment to an already-delivered image that stays within the original visual direction and uses the same product and brand assets. Examples include: background color adjustments, lighting and shadow fine-tuning, minor stylistic adjustments to maintain visual consistency, crop and aspect ratio changes, small compositional refinements, and minor text or graphic adjustments to the existing layout.",
+      "A request that introduces a completely new visual direction, new scene, new environment, new style, or new product (including a product that was not part of the original order and its uploaded source materials) is not treated as a revision. Such requests are considered new work and must be ordered and paid for separately.",
+      "",
+      "### How to Request a Revision",
+      "Revision requests must be submitted within 7 (seven) calendar days of the date of final digital delivery of the order, using the contact information provided in the delivery email or through the MOK Image contact page at [SUPPORT_EMAIL]. Requests received after this window may be declined or treated as a new paid order.",
+      "",
+      "### Additional Revisions",
+      "If the customer requests revisions beyond the number of rounds included in their purchased service tier, MOK Image may make additional revision rounds available for purchase at an additional per-round or per-request rate. The applicable rate will be communicated to the customer before any additional work begins.",
+      "Questions about this Revision Policy should be directed to [SUPPORT_EMAIL] or through the contact page."
     ]
   }
 };
@@ -97,7 +104,7 @@ export default async function LegalPage({
   const { slug } = await params;
 
   if (slug === "funding-disclosure") {
-    redirect("/legal/service-description");
+    redirect("/legal/terms-of-service");
   }
 
   const page = legalContent[slug];

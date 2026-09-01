@@ -1,52 +1,55 @@
 import { z } from "zod";
 
-export const minAmountCents = 100;
+export const minAmountCents = 0;
 export const maxAmountCents = 200_000;
-export const presetAmounts = [1_000, 2_500, 5_000];
+export const presetAmounts = [0, 2_900, 5_900, 9_900];
 
-export type ServiceSku = "STARTER_GUIDE_10" | "PERSONALIZED_REPORT_25" | "PREMIUM_CONSULTATION_50";
+export type ServiceSku =
+  | "FREE_PREVIEW_0"
+  | "STARTER_29"
+  | "GROWTH_59"
+  | "CAMPAIGN_99";
 export const SERVICE_SKU_AMOUNT_CENTS: Record<ServiceSku, number> = {
-  STARTER_GUIDE_10: 1_000,
-  PERSONALIZED_REPORT_25: 2_500,
-  PREMIUM_CONSULTATION_50: 5_000
+  FREE_PREVIEW_0: 0,
+  STARTER_29: 2_900,
+  GROWTH_59: 5_900,
+  CAMPAIGN_99: 9_900
 };
 export const SERVICE_SKU_LABEL: Record<ServiceSku, string> = {
-  STARTER_GUIDE_10: "Beauty Starter Guide",
-  PERSONALIZED_REPORT_25: "Personalized Beauty Report",
-  PREMIUM_CONSULTATION_50: "Premium AI Beauty Consultation"
+  FREE_PREVIEW_0: "Free Preview",
+  STARTER_29: "Starter",
+  GROWTH_59: "Growth",
+  CAMPAIGN_99: "Campaign"
 };
 
 export function skuFromAmount(amountCents: number): ServiceSku | null {
-  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.STARTER_GUIDE_10) return "STARTER_GUIDE_10";
-  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.PERSONALIZED_REPORT_25) return "PERSONALIZED_REPORT_25";
-  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.PREMIUM_CONSULTATION_50) return "PREMIUM_CONSULTATION_50";
+  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.FREE_PREVIEW_0) return "FREE_PREVIEW_0";
+  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.STARTER_29) return "STARTER_29";
+  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.GROWTH_59) return "GROWTH_59";
+  if (amountCents === SERVICE_SKU_AMOUNT_CENTS.CAMPAIGN_99) return "CAMPAIGN_99";
   return null;
 }
 
-export const questionnaireSchema = z.object({
-  beautyGoals: z.string().trim().max(2000).optional().or(z.literal("")),
-  preferences: z.string().trim().max(2000).optional().or(z.literal("")),
-  additionalInformation: z.string().trim().max(4000).optional().or(z.literal("")),
-  ageRange: z.string().trim().max(60).optional().or(z.literal("")),
-  currentProducts: z.string().trim().max(4000).optional().or(z.literal("")),
-  specificQuestions: z.string().trim().max(4000).optional().or(z.literal("")),
-  desiredStyle: z.string().trim().max(2000).optional().or(z.literal("")),
-  skinConcerns: z.string().trim().max(2000).optional().or(z.literal("")),
-  makeupPreferences: z.string().trim().max(2000).optional().or(z.literal("")),
-  personalStyle: z.string().trim().max(2000).optional().or(z.literal("")),
-  photoUploaded: z.boolean().default(false)
+export const projectBriefSchema = z.object({
+  productCategory: z.string().trim().min(1).max(200),
+  stylePreference: z.enum(["Studio", "Lifestyle", "Luxury", "Minimal", "Nature", "Seasonal"]),
+  aspectRatio: z.enum(["1:1", "4:5", "16:9", "3:4"]),
+  numberOfImages: z.number().int().min(1).max(25),
+  referenceNotes: z.string().trim().max(4000).optional().or(z.literal("")),
+  permissionConfirmed: z.literal(true)
 });
 
 export const checkoutSchema = z.object({
-  amount: z.number().int().min(minAmountCents).max(maxAmountCents),
+  amount: z.number().int().min(0).max(maxAmountCents),
   currency: z.literal("CAD"),
-  donorName: z.string().trim().min(0).max(120).default("Customer"),
-  donorEmail: z.string().trim().min(0).max(160).default(""),
-  isAnonymous: z.boolean().default(false),
+  customerName: z.string().trim().min(0).max(120).default("Customer"),
+  customerEmail: z.string().trim().min(0).max(160).default(""),
+  isFreePreview: z.boolean().default(false),
   message: z.string().trim().max(500).optional().or(z.literal("")),
   termsAccepted: z.literal(true),
   preferredGateway: z.enum(["STRIPE", "MONERIS", "PAYPAL"]).optional(),
-  serviceSku: z.enum(["STARTER_GUIDE_10", "PERSONALIZED_REPORT_25", "PREMIUM_CONSULTATION_50"]).optional()
+  serviceSku: z.enum(["FREE_PREVIEW_0", "STARTER_29", "GROWTH_59", "CAMPAIGN_99"]).optional(),
+  projectBrief: projectBriefSchema.optional()
 });
 
 export const refundSchema = z.object({
@@ -62,10 +65,10 @@ export const gatewaySettingsSchema = z.object({
   monerisEnabled: z.boolean(),
   paypalEnabled: z.boolean(),
   environment: z.enum(["test", "live"]),
-  minAmount: z.number().int().min(100),
+  minAmount: z.number().int().min(0),
   maxAmount: z.number().int().max(1_000_000),
   defaultCurrency: z.literal("CAD"),
-  presetAmounts: z.array(z.number().int().positive()).min(1).max(6)
+  presetAmounts: z.array(z.number().int().nonnegative()).min(1).max(6)
 });
 
 export const contentSettingsSchema = z.object({
@@ -88,4 +91,23 @@ export function validateAmount(amount: number) {
 
 export function canRefund(refundableAmount: number, requestedAmount: number) {
   return requestedAmount > 0 && requestedAmount <= refundableAmount;
+}
+
+export type OfficialPackage = {
+  sku: ServiceSku;
+  priceCents: number;
+  label: string;
+  isFree: boolean;
+};
+
+const OFFICIAL_PACKAGES: OfficialPackage[] = [
+  { sku: "FREE_PREVIEW_0", priceCents: 0, label: "Free Preview", isFree: true },
+  { sku: "STARTER_29", priceCents: 2_900, label: "Starter", isFree: false },
+  { sku: "GROWTH_59", priceCents: 5_900, label: "Growth", isFree: false },
+  { sku: "CAMPAIGN_99", priceCents: 9_900, label: "Campaign", isFree: false }
+];
+
+export function resolveOfficialPackage(packageIdOrSku: string): OfficialPackage | null {
+  const normalized = packageIdOrSku.trim().toUpperCase();
+  return OFFICIAL_PACKAGES.find((pkg) => pkg.sku === normalized) ?? null;
 }

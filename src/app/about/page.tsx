@@ -10,61 +10,62 @@ export default async function AboutPage() {
     <div className="mx-auto max-w-5xl px-6 py-12">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">About</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">About Umox Beauty</h1>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">About MOK Image</h1>
         <p className="mt-4 text-base leading-8 text-zinc-600">
-          Umox Beauty is a commercial online digital beauty service business operated by a
-          Canadian company. Umox Beauty provides personalized digital beauty guides, reports and
-          AI-assisted beauty consultation services directly to customers. Revenue from these
-          services supports the ongoing delivery, improvement and operation of our digital
-          services.
+          MOK Image is operated by 1498780 B.C. LTD., a Canadian company that provides custom
+          AI-assisted product photography and commercial image services for e-commerce stores,
+          Amazon/Etsy listings, advertisements and social media. Revenue from these services
+          supports the ongoing delivery, improvement and operation of our digital services.
         </p>
       </div>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
         <Card>
-          <p className="text-sm font-semibold text-ink">What Umox Beauty offers</p>
+          <p className="text-sm font-semibold text-ink">What MOK Image offers</p>
           <div className="mt-3 space-y-3 text-sm leading-7 text-zinc-600">
             <p>
-              <strong>Beauty Starter Guide —</strong> a simple digital guide with practical
-              everyday beauty, product category and style recommendations based on your
-              preferences.
+              <strong>Free Preview —</strong> a single watermarked low-resolution preview to
+              confirm the style and direction before committing to a paid project.
             </p>
             <p>
-              <strong>Personalized Beauty Report —</strong> a more detailed personalized report
-              covering goals, skin, makeup preferences, current products and style preferences.
+              <strong>Starter —</strong> a compact package for new listings or a quick refresh,
+              delivering up to 3 finished product images with two revision rounds.
             </p>
             <p>
-              <strong>Premium AI Beauty Consultation —</strong> our most in-depth service,
-              combining AI-assisted analysis with customized beauty, product, makeup and style
-              recommendations.
+              <strong>Growth —</strong> our standard package, delivering up to 10 finished images
+              with three revision rounds, ideal for store launches and catalog updates.
+            </p>
+            <p>
+              <strong>Campaign —</strong> our largest package with priority turnaround, delivering
+              up to 25 finished images with five revision rounds for campaigns and paid ads.
             </p>
           </div>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-ink">How our services work</p>
           <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-7 text-zinc-600">
-            <li>Choose the service level that fits your needs.</li>
-            <li>Complete a short questionnaire after purchase (photo upload is optional).</li>
+            <li>Upload your existing product snapshots — phone photos are fine.</li>
+            <li>Choose a curated visual style or describe your brand aesthetic and preferences.</li>
             <li>
-              Receive your personalized guide, report or consultation digitally by the email
-              address provided with your order.
+              Our AI-assisted pipeline generates polished commercial imagery, quality-checked and
+              delivered digitally to the email address provided with your order.
             </li>
           </ol>
         </Card>
         <Card>
-          <p className="text-sm font-semibold text-ink">Who operates Umox Beauty</p>
+          <p className="text-sm font-semibold text-ink">Who operates MOK Image</p>
           <p className="mt-3 text-sm leading-7 text-zinc-600">
-            Umox Beauty is operated by the Canadian company {companyName}. All services are
+            MOK Image is operated by the Canadian company {companyName}. All services are
             delivered digitally as one-time purchases and are billed in Canadian dollars.
           </p>
         </Card>
         <Card>
           <p className="text-sm font-semibold text-ink">Important disclaimer</p>
           <p className="mt-3 text-sm leading-7 text-zinc-600">
-            Umox Beauty provides general beauty, cosmetic and style recommendations. We do not
-            provide medical diagnosis, medical treatment, dermatological advice or prescription
-            guidance. Always consult a qualified healthcare professional for medical questions
-            related to your skin, health or cosmetic use.
+            MOK Image provides AI-assisted commercial imagery services. Final outputs are
+            quality-controlled before delivery. AI-generated results may require interpretation
+            and do not guarantee identical replication of any specific style, trademarked setting
+            or third-party copyrighted scene.
           </p>
         </Card>
         <Card className="md:col-span-2">

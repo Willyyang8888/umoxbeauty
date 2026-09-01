@@ -4,12 +4,10 @@ import { defaultLegalPlaceholders, getSiteContent, hasMissingLegalPlaceholders }
 
 const legalLinks = [
   { slug: "contact", label: "Contact", external: true },
-  { slug: "terms-of-use", label: "Terms of Use" },
+  { slug: "terms-of-service", label: "Terms of Service" },
   { slug: "privacy-policy", label: "Privacy Policy" },
-  { slug: "payment-policy", label: "Payment Policy" },
-  { slug: "refund-policy", label: "Refund Policy" },
-  { slug: "cookie-policy", label: "Cookie Policy" },
-  { slug: "service-description", label: "Service Description" }
+  { slug: "refund-policy", label: "Refund & Cancellation Policy" },
+  { slug: "revision-policy", label: "Revision Policy" }
 ];
 
 export async function SiteFooter() {
@@ -24,9 +22,10 @@ export async function SiteFooter() {
           <div className="max-w-xl">
             <p className="text-sm font-semibold text-ink">{content.siteName}</p>
             <p className="mt-2 text-sm leading-6 text-zinc-600">
-              Umox Beauty is operated by {placeholders.LEGAL_COMPANY_NAME} and delivers digital
-              beauty services, personalized recommendations and online beauty consultations.
-              Purchases are one-time payments for digital services delivered electronically.
+              MOK Image is operated by {placeholders.LEGAL_COMPANY_NAME} and delivers custom
+              AI-assisted product photography and polished commercial product imagery for e-commerce
+              stores, Amazon/Etsy listings, advertisements and social media. All projects are one-time
+              payments for digital image services delivered electronically.
             </p>
           </div>
           {hasMissing ? (

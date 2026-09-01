@@ -143,21 +143,21 @@ export class PayPalGateway implements PaymentGateway {
     const customerName = input.donorName?.trim() || "Customer";
     const [firstName, lastName] = (() => {
       const parts = customerName.split(/\s+/);
-      if (parts.length === 0) return ["Customer", "Umox"];
-      if (parts.length === 1) return [parts[0] ?? "Customer", "Umox"];
+      if (parts.length === 0) return ["Customer", "Image"];
+      if (parts.length === 1) return [parts[0] ?? "Customer", "Image"];
       const first = parts[0] ?? "Customer";
-      const last = parts.slice(1).join(" ") || "Umox";
+      const last = parts.slice(1).join(" ") || "Image";
       return [first, last];
     })();
     const donorEmail =
-      input.donorEmail?.trim() || `orders+${input.transactionId.slice(0, 8)}@umoxbeauty.com`;
+      input.donorEmail?.trim() || `orders+${input.transactionId.slice(0, 8)}@mokimage.com`;
 
     const body = {
       intent: "CAPTURE" as const,
       purchase_units: [
         {
           reference_id: input.transactionId,
-          description: `Umox Beauty service purchase ${input.publicReference}`,
+          description: `MOK Image product photography project ${input.publicReference}`,
           custom_id: input.transactionId,
           invoice_id: input.publicReference,
           amount: {
@@ -179,7 +179,7 @@ export class PayPalGateway implements PaymentGateway {
           payee: env.PAYPAL_MERCHANT_ID
             ? { merchant_id: env.PAYPAL_MERCHANT_ID }
             : undefined,
-          soft_descriptor: "UMOX BEAUTY"
+          soft_descriptor: "MOK IMAGE"
         }
       ],
       payer: {
@@ -199,7 +199,7 @@ export class PayPalGateway implements PaymentGateway {
       payment_source: {
         paypal: {
           experience_context: {
-            brand_name: "UMOX",
+            brand_name: "MOK IMAGE",
             locale: "en-CA",
             landing_page: "GUEST_CHECKOUT" as const,
             shipping_preference: "SET_PROVIDED_ADDRESS" as const,
@@ -268,7 +268,7 @@ export class PayPalGateway implements PaymentGateway {
         value: amountValue,
         currency_code: "CAD"
       },
-      note_to_payer: input.reason?.slice(0, 255) || "Refund processed by UMOX admin",
+      note_to_payer: input.reason?.slice(0, 255) || "Refund processed by MOK Image admin",
       invoice_id: input.transactionId
     };
 

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-const BRAND_SUPPORT_EMAIL = "support@umoxbeauty.com";
+const BRAND_SUPPORT_EMAIL = "support@mokimage.com";
 const FALLBACK_SUPPORT_EMAIL = "yzyzoey19960105@outlook.com";
 
 function resolveSupportEmail(): string {
@@ -19,25 +19,25 @@ export const defaultLegalPlaceholders = {
   SUPPORT_EMAIL: resolveSupportEmail(),
   CONTACT_PHONE: "",
   PROJECT_PURPOSE:
-    "To operate Umox Beauty as a digital beauty service platform delivering personalized beauty recommendations, beauty guides, digital beauty reports, and online beauty consultation services to customers across Canada.",
+    "To operate MOK Image as an AI-assisted commercial product photography platform delivering polished product imagery for e-commerce stores, advertisements and social media for customers globally.",
   FUND_USAGE_DESCRIPTION:
-    "Revenue from digital beauty services is used to operate the Umox Beauty platform, maintain secure payment processing, deliver digital customer services, host recommendation systems, and cover related legal, accounting, and administrative operating costs."
+    "Revenue from product photography projects is used to operate the MOK Image platform, maintain secure payment processing, deliver digital image generation services, operate AI rendering systems, and cover related legal, accounting, and administrative operating costs."
 };
 
 const defaultSiteContent = {
   id: "default-site-content",
-  siteName: "Umox Beauty",
-  supportLabel: "Services",
+  siteName: "MOK Image",
+  supportLabel: "Start a Project",
   defaultCurrency: "CAD",
-  presetAmounts: [1000, 2500, 5000],
+  presetAmounts: [0, 2900, 5900, 9900],
   legalPlaceholders: defaultLegalPlaceholders,
   homepageContent: {
-    title: "Personalized Beauty Guidance, Made Simple",
+    title: "MOK Image — AI Product Photography for E-commerce",
     subtitle:
-      "Get personalized beauty recommendations, digital guides and AI-assisted beauty insights based on your preferences, goals and personal style."
+      "Turn simple product photos into polished commercial imagery for online stores, ads and social media."
   },
   emailTemplates: {
-    receiptSubject: "Your Umox Beauty order confirmation"
+    receiptSubject: "Your MOK Image order confirmation"
   },
   createdAt: new Date(),
   updatedAt: new Date()

@@ -18,15 +18,15 @@ export default async function ContentSettingsPage() {
       </div>
       <ContentSettingsForm
         initialValues={{
-          siteName: content?.siteName ?? "Umox Beauty",
+          siteName: content?.siteName ?? "MOK Image",
           legalCompanyName: legal.LEGAL_COMPANY_NAME ?? defaultLegalPlaceholders.LEGAL_COMPANY_NAME,
           supportLabel:
             (content?.supportLabel as "Services" | "Shop" | "Book Now" | "Purchase") ??
             "Services",
-          homepageTitle: homepage.title ?? "Personalized Beauty Guidance, Made Simple",
+          homepageTitle: homepage.title ?? "MOK Image — AI Product Photography for E-commerce",
           homepageSubtitle:
             homepage.subtitle ??
-            "Get personalized beauty recommendations, digital guides and AI-assisted beauty insights based on your preferences, goals and personal style.",
+            "Turn simple product photos into polished commercial imagery for online stores, ads and social media.",
           projectPurpose: legal.PROJECT_PURPOSE ?? defaultLegalPlaceholders.PROJECT_PURPOSE,
           fundUsageDescription:
             legal.FUND_USAGE_DESCRIPTION ?? defaultLegalPlaceholders.FUND_USAGE_DESCRIPTION,

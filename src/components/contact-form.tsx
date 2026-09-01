@@ -10,6 +10,7 @@ export function ContactForm() {
   const [state, setState] = useState({
     name: "",
     email: "",
+    orderNumber: "",
     message: "",
     honeypot: ""
   });
@@ -36,10 +37,11 @@ export function ContactForm() {
       return;
     }
 
-    setStatus("Your message has been submitted.");
+    setStatus("Thank you. Your message has been received. We'll get back to you within 1 business day.");
     setState({
       name: "",
       email: "",
+      orderNumber: "",
       message: "",
       honeypot: ""
     });
@@ -69,6 +71,17 @@ export function ContactForm() {
             value={state.email}
             onChange={(event) => setState((current) => ({ ...current, email: event.target.value }))}
             required
+          />
+        </div>
+        <div>
+          <label className="mb-2 block text-sm font-medium text-zinc-700" htmlFor="contactOrderNumber">
+            Order number (optional)
+          </label>
+          <Input
+            id="contactOrderNumber"
+            value={state.orderNumber}
+            onChange={(event) => setState((current) => ({ ...current, orderNumber: event.target.value }))}
+            placeholder="e.g. TRX-12345678"
           />
         </div>
         <div className="hidden" aria-hidden="true">

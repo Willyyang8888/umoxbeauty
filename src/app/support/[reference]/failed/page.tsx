@@ -20,8 +20,8 @@ export default async function FailedPage({
   return (
     <div className="mx-auto max-w-3xl space-y-6 px-6 py-12">
       <SupportStatusCard
-        title="Payment was not completed"
-        description="The payment was not finalized. Payment options for Umox Beauty digital services are currently being updated and will be available shortly."
+        title="Payment Not Completed"
+        description="The payment was not finalized. Project orders for MOK Image AI product photography services will open shortly."
         transaction={transaction}
       />
       <Card>
@@ -30,8 +30,8 @@ export default async function FailedPage({
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
             <div className="font-semibold">Payment options coming soon</div>
             <p className="mt-1 leading-6 text-amber-700">
-              We are currently updating our checkout system. Online payment processing for Umox
-              Beauty digital services will be available shortly. Thank you for your patience.
+              We are currently updating our checkout system. Online payment processing for MOK Image
+              AI product photography services will be available shortly. Thank you for your patience.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -39,13 +39,13 @@ export default async function FailedPage({
               href="/support"
               className="rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink"
             >
-              Browse services
+              Try again
             </Link>
             <Link
               href="/"
               className="rounded-full border border-black/10 px-5 py-3 text-sm font-semibold text-ink"
             >
-              Back to homepage
+              Return to home
             </Link>
           </div>
         </div>

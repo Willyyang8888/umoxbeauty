@@ -8,7 +8,7 @@ import { Input, Textarea } from "@/components/ui/field";
 import { cn } from "@/lib/utils";
 import {
   SERVICE_SKU_LABEL,
-  questionnaireSchema,
+  projectBriefSchema,
   type ServiceSku
 } from "@/features/support/schema";
 
@@ -19,18 +19,91 @@ type QuestionnaireFormProps = {
   defaultEmail?: string;
 };
 
-const AGE_RANGE_OPTIONS = [
-  { value: "", label: "Prefer not to say" },
-  { value: "18-24", label: "18 – 24" },
-  { value: "25-34", label: "25 – 34" },
-  { value: "35-44", label: "35 – 44" },
-  { value: "45-54", label: "45 – 54" },
-  { value: "55-64", label: "55 – 64" },
-  { value: "65+", label: "65+" }
+type StylePreference =
+  | ""
+  | "Studio"
+  | "Lifestyle"
+  | "Luxury"
+  | "Minimal"
+  | "Nature"
+  | "Seasonal"
+  | "Custom";
+
+type AspectRatio = "" | "1:1" | "4:5" | "16:9" | "3:4" | "Custom";
+
+const PRODUCT_CATEGORY_OPTIONS = [
+  { value: "", label: "Select product category" },
+  { value: "Apparel & Fashion", label: "Apparel & Fashion" },
+  { value: "Beauty & Personal Care", label: "Beauty & Personal Care" },
+  { value: "Electronics", label: "Electronics" },
+  { value: "Food & Beverage", label: "Food & Beverage" },
+  { value: "Home & Living", label: "Home & Living" },
+  { value: "Jewelry & Accessories", label: "Jewelry & Accessories" },
+  { value: "Health & Wellness", label: "Health & Wellness" },
+  { value: "Toys & Games", label: "Toys & Games" },
+  { value: "Automotive", label: "Automotive" },
+  { value: "Other", label: "Other" }
 ];
 
-const isPremiumTier = (sku: ServiceSku) =>
-  sku === "PERSONALIZED_REPORT_25" || sku === "PREMIUM_CONSULTATION_50";
+const STYLE_PREFERENCE_OPTIONS: Array<{ value: StylePreference; label: string }> = [
+  { value: "", label: "Select a style" },
+  { value: "Studio", label: "Studio" },
+  { value: "Lifestyle", label: "Lifestyle" },
+  { value: "Luxury", label: "Luxury" },
+  { value: "Minimal", label: "Minimal" },
+  { value: "Nature", label: "Nature" },
+  { value: "Seasonal", label: "Seasonal" },
+  { value: "Custom", label: "Custom" }
+];
+
+const ASPECT_RATIO_OPTIONS: Array<{ value: AspectRatio; label: string }> = [
+  { value: "", label: "Select aspect ratio" },
+  { value: "1:1", label: "1:1 (Square)" },
+  { value: "4:5", label: "4:5 (Portrait)" },
+  { value: "16:9", label: "16:9 (Landscape)" },
+  { value: "3:4", label: "3:4 (Classic portrait)" },
+  { value: "Custom", label: "Custom" }
+];
+
+function getMaxImagesForSku(sku: ServiceSku): number {
+  switch (sku) {
+    case "FREE_PREVIEW_0":
+      return 1;
+    case "STARTER_29":
+      return 3;
+    case "GROWTH_59":
+      return 10;
+    case "CAMPAIGN_99":
+      return 25;
+  }
+}
+
+function normalizeStyle(value: StylePreference):
+  | "Studio"
+  | "Lifestyle"
+  | "Luxury"
+  | "Minimal"
+  | "Nature"
+  | "Seasonal" {
+  if (
+    value === "Studio" ||
+    value === "Lifestyle" ||
+    value === "Luxury" ||
+    value === "Minimal" ||
+    value === "Nature" ||
+    value === "Seasonal"
+  ) {
+    return value;
+  }
+  return "Studio";
+}
+
+function normalizeAspect(value: AspectRatio): "1:1" | "4:5" | "16:9" | "3:4" {
+  if (value === "1:1" || value === "4:5" || value === "16:9" || value === "3:4") {
+    return value;
+  }
+  return "1:1";
+}
 
 export function QuestionnaireForm({
   reference,
@@ -38,18 +111,19 @@ export function QuestionnaireForm({
   defaultName = "",
   defaultEmail = ""
 }: QuestionnaireFormProps) {
+  const maxImages = getMaxImagesForSku(sku);
+
   const [form, setForm] = useState({
-    beautyGoals: "",
-    preferences: "",
-    additionalInformation: "",
-    ageRange: "",
-    currentProducts: "",
-    specificQuestions: "",
-    desiredStyle: "",
-    skinConcerns: "",
-    makeupPreferences: "",
-    personalStyle: "",
-    photoUploaded: false
+    productCategory: "",
+    productName: "",
+    brandName: "",
+    stylePreference: "" as StylePreference,
+    backgroundPreference: "",
+    aspectRatio: "" as AspectRatio,
+    numberOfImages: sku === "FREE_PREVIEW_0" ? 1 : Math.min(3, maxImages),
+    colorPaletteNotes: "",
+    referenceNotes: "",
+    permissionConfirmed: false
   });
   const [submitting, setSubmitting] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -59,16 +133,56 @@ export function QuestionnaireForm({
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
+  function validate(): string | null {
+    if (!form.productCategory.trim()) {
+      return "Please select a product category.";
+    }
+    if (!form.stylePreference) {
+      return "Please select a style preference.";
+    }
+    if (!form.aspectRatio) {
+      return "Please select an aspect ratio.";
+    }
+    if (form.numberOfImages < 1 || form.numberOfImages > maxImages) {
+      return `Number of images must be between 1 and ${maxImages} for this package.`;
+    }
+    if (!form.permissionConfirmed) {
+      return "You must confirm that you own or have permission to use all product photos uploaded for this project.";
+    }
+    return null;
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    const errorMsg = validate();
+    if (errorMsg) {
+      setError(errorMsg);
+      return;
+    }
     setSubmitting(true);
     setError(null);
     try {
-      const data = questionnaireSchema.parse(form);
+      const schemaPayload = projectBriefSchema.parse({
+        productCategory: form.productCategory,
+        stylePreference: normalizeStyle(form.stylePreference),
+        aspectRatio: normalizeAspect(form.aspectRatio),
+        numberOfImages: form.numberOfImages,
+        referenceNotes: form.referenceNotes,
+        permissionConfirmed: true
+      });
+      const submissionPayload = {
+        ...schemaPayload,
+        stylePreferenceRaw: form.stylePreference,
+        aspectRatioRaw: form.aspectRatio,
+        productName: form.productName,
+        brandName: form.brandName,
+        backgroundPreference: form.backgroundPreference,
+        colorPaletteNotes: form.colorPaletteNotes
+      };
       const res = await fetch("/api/support/questionnaire", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ reference, data })
+        body: JSON.stringify({ reference, data: submissionPayload })
       });
       const payload = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !payload.ok) {
@@ -76,7 +190,7 @@ export function QuestionnaireForm({
       }
       setSaved(true);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Unable to save your answers.";
+      const msg = err instanceof Error ? err.message : "Unable to save your project brief.";
       setError(msg);
     } finally {
       setSubmitting(false);
@@ -88,14 +202,14 @@ export function QuestionnaireForm({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-            Questionnaire
+            Project Brief
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-ink">
             Complete your details for {SERVICE_SKU_LABEL[sku]}
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-7 text-zinc-600">
-            The information you provide helps us prepare your personalized digital beauty
-            service. All fields below the contact section are optional unless marked.
+            Tell us about your project so we can create the perfect product imagery for you. The
+            more detail you provide, the better your results.
           </p>
         </div>
       </div>
@@ -103,12 +217,12 @@ export function QuestionnaireForm({
       <form onSubmit={handleSubmit} className="mt-8 space-y-6">
         <section className="rounded-2xl border border-black/10 bg-black/[0.02] p-5">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            Contact details
+            Customer details
           </h3>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Full name
+                Customer name
               </label>
               <Input
                 id="q-fullname"
@@ -121,7 +235,7 @@ export function QuestionnaireForm({
             </div>
             <div>
               <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Email address
+                Customer email
               </label>
               <Input
                 id="q-email"
@@ -136,187 +250,203 @@ export function QuestionnaireForm({
           </div>
         </section>
 
-        <section className="space-y-4">
+        <section className="space-y-4 rounded-2xl border border-black/10 bg-black/[0.02] p-5">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-            About your beauty goals
+            Project details
           </h3>
 
           <div>
-            <label htmlFor="q-beautyGoals" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Beauty goals
+            <label
+              htmlFor="q-productCategory"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            >
+              Product category
+            </label>
+            <select
+              id="q-productCategory"
+              value={form.productCategory}
+              onChange={(e) => update("productCategory", e.target.value)}
+              className={cn(
+                "h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
+              )}
+            >
+              {PRODUCT_CATEGORY_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="q-productName"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              >
+                Product name
+              </label>
+              <Input
+                id="q-productName"
+                placeholder="e.g. Hydrating Face Serum"
+                value={form.productName}
+                onChange={(e) => update("productName", e.target.value)}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="q-brandName"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              >
+                Brand name <span className="normal-case text-zinc-400">(optional)</span>
+              </label>
+              <Input
+                id="q-brandName"
+                placeholder="e.g. Glow Co."
+                value={form.brandName}
+                onChange={(e) => update("brandName", e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="q-stylePreference"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              >
+                Style preference
+              </label>
+              <select
+                id="q-stylePreference"
+                value={form.stylePreference}
+                onChange={(e) =>
+                  update("stylePreference", e.target.value as StylePreference)
+                }
+                className={cn(
+                  "h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
+                )}
+              >
+                {STYLE_PREFERENCE_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label
+                htmlFor="q-aspectRatio"
+                className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+              >
+                Aspect ratio
+              </label>
+              <select
+                id="q-aspectRatio"
+                value={form.aspectRatio}
+                onChange={(e) => update("aspectRatio", e.target.value as AspectRatio)}
+                className={cn(
+                  "h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
+                )}
+              >
+                {ASPECT_RATIO_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="q-backgroundPreference"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            >
+              Background preference
             </label>
             <Textarea
-              id="q-beautyGoals"
-              rows={3}
-              placeholder="What beauty, makeup or style outcomes are you hoping to achieve?"
-              value={form.beautyGoals}
-              onChange={(e) => update("beautyGoals", e.target.value)}
+              id="q-backgroundPreference"
+              rows={2}
+              placeholder="e.g. Clean white background, warm marble, soft pastel gradient, outdoor greenery, etc."
+              value={form.backgroundPreference}
+              onChange={(e) => update("backgroundPreference", e.target.value)}
             />
           </div>
 
           <div>
-            <label htmlFor="q-preferences" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Preferences
+            <label
+              htmlFor="q-numberOfImages"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            >
+              Number of images (1–{maxImages} for {SERVICE_SKU_LABEL[sku]})
             </label>
-            <Textarea
-              id="q-preferences"
-              rows={3}
-              placeholder="Share any product, brand, ingredient or style preferences you have."
-              value={form.preferences}
-              onChange={(e) => update("preferences", e.target.value)}
+            <Input
+              id="q-numberOfImages"
+              type="number"
+              min={1}
+              max={maxImages}
+              value={form.numberOfImages}
+              onChange={(e) => {
+                const val = parseInt(e.target.value, 10);
+                if (isNaN(val)) {
+                  update("numberOfImages", 1);
+                } else {
+                  update("numberOfImages", Math.max(1, Math.min(maxImages, val)));
+                }
+              }}
             />
           </div>
 
           <div>
-            <label htmlFor="q-additional" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Additional information
+            <label
+              htmlFor="q-colorPaletteNotes"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            >
+              Color palette notes <span className="normal-case text-zinc-400">(optional)</span>
             </label>
             <Textarea
-              id="q-additional"
-              rows={3}
-              placeholder="Anything else that would help us personalize your recommendations."
-              value={form.additionalInformation}
-              onChange={(e) => update("additionalInformation", e.target.value)}
+              id="q-colorPaletteNotes"
+              rows={2}
+              placeholder="e.g. Earth tones: terracotta, olive, warm sand. Keep packaging colors accurate — #2E7D5B bottle cap."
+              value={form.colorPaletteNotes}
+              onChange={(e) => update("colorPaletteNotes", e.target.value)}
             />
+          </div>
+
+          <div>
+            <label
+              htmlFor="q-referenceNotes"
+              className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+            >
+              Reference notes / special instructions
+            </label>
+            <Textarea
+              id="q-referenceNotes"
+              rows={4}
+              placeholder="Describe the vibe, any reference images you plan to upload, angle preferences, composition ideas, use cases (website, Instagram, Amazon listings), or anything else we should know."
+              value={form.referenceNotes}
+              onChange={(e) => update("referenceNotes", e.target.value)}
+            />
+          </div>
+
+          <div className="flex items-start gap-2 rounded-2xl border border-black/10 bg-white p-4">
+            <input
+              id="q-permissionConfirmed"
+              type="checkbox"
+              className="mt-1 h-4 w-4 cursor-pointer rounded border-black/20 accent-brand"
+              checked={form.permissionConfirmed}
+              onChange={(e) => update("permissionConfirmed", e.target.checked)}
+            />
+            <label
+              htmlFor="q-permissionConfirmed"
+              className="cursor-pointer select-none text-sm leading-6 text-foreground"
+            >
+              I confirm I own or have permission to use all product photos uploaded for this
+              project.
+            </label>
           </div>
         </section>
-
-        {isPremiumTier(sku) && (
-          <>
-            <section className="space-y-4 rounded-2xl border border-brand/15 bg-brand/[0.03] p-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3 className="text-sm font-semibold uppercase tracking-wide text-brand">
-                  Premium details
-                </h3>
-                <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-zinc-600 ring-1 ring-black/5">
-                  Included with {SERVICE_SKU_LABEL[sku]}
-                </span>
-              </div>
-
-              <div>
-                <label htmlFor="q-ageRange" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Age range
-                </label>
-                <select
-                  id="q-ageRange"
-                  value={form.ageRange}
-                  onChange={(e) => update("ageRange", e.target.value)}
-                  className={cn(
-                    "h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm text-ink outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/15"
-                  )}
-                >
-                  {AGE_RANGE_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="q-skin" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Skin concerns or preferences
-                </label>
-                <Textarea
-                  id="q-skin"
-                  rows={3}
-                  placeholder="Skin type, concerns, sensitivities, or preferences."
-                  value={form.skinConcerns}
-                  onChange={(e) => update("skinConcerns", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="q-makeup" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Makeup preferences
-                </label>
-                <Textarea
-                  id="q-makeup"
-                  rows={3}
-                  placeholder="Makeup looks you enjoy, coverage preferences, shades, finishes."
-                  value={form.makeupPreferences}
-                  onChange={(e) => update("makeupPreferences", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="q-style" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Personal style
-                </label>
-                <Textarea
-                  id="q-style"
-                  rows={3}
-                  placeholder="How would you describe your personal aesthetic or style?"
-                  value={form.personalStyle}
-                  onChange={(e) => update("personalStyle", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="q-products" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Current products used
-                </label>
-                <Textarea
-                  id="q-products"
-                  rows={3}
-                  placeholder="List any skincare, makeup or beauty products you currently use."
-                  value={form.currentProducts}
-                  onChange={(e) => update("currentProducts", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="q-questions" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Specific questions
-                </label>
-                <Textarea
-                  id="q-questions"
-                  rows={3}
-                  placeholder="Ask any specific beauty, product or style questions you'd like addressed."
-                  value={form.specificQuestions}
-                  onChange={(e) => update("specificQuestions", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="q-desired" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Desired style or look
-                </label>
-                <Textarea
-                  id="q-desired"
-                  rows={3}
-                  placeholder="Describe the overall look or vibe you'd like to achieve."
-                  value={form.desiredStyle}
-                  onChange={(e) => update("desiredStyle", e.target.value)}
-                />
-              </div>
-
-              <div className="rounded-2xl border border-black/10 bg-white p-4">
-                <p className="text-sm font-medium text-ink">Photo upload</p>
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  Photo upload is optional. You can receive great recommendations based entirely
-                  on the information you provide above. If you would like to share photos for
-                  more personalized suggestions, you may upload them now and confirm below.
-                </p>
-                <div className="mt-4 flex items-start gap-2">
-                  <input
-                    id="q-photoUploaded"
-                    type="checkbox"
-                    className="mt-1 h-4 w-4 cursor-pointer rounded border-black/20 accent-brand"
-                    checked={form.photoUploaded}
-                    onChange={(e) => update("photoUploaded", e.target.checked)}
-                  />
-                  <label
-                    htmlFor="q-photoUploaded"
-                    className="cursor-pointer select-none text-sm leading-6 text-foreground"
-                  >
-                    I have uploaded photos for this order (optional).
-                  </label>
-                </div>
-              </div>
-            </section>
-          </>
-        )}
 
         {error && (
           <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
@@ -326,15 +456,17 @@ export function QuestionnaireForm({
 
         {saved && (
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800">
-            Questionnaire saved. We will send your personalized digital beauty service to the
-            email on file shortly.
+            Project brief saved. We will create and deliver your product imagery to the email
+            address provided with your order.
           </div>
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-          <p className="text-xs text-muted-foreground">
-            Not a medical service. Recommendations are general beauty, cosmetic and style
-            guidance only.
+          <p className="max-w-xl text-xs leading-5 text-muted-foreground">
+            Note: AI-assisted outputs may require interpretation. Our team quality-controls every
+            delivery before sending. Your final images are delivered commercially usable for
+            standard e-commerce and marketing purposes, subject to your rights in source
+            materials.
           </p>
           <Button
             type="submit"
@@ -368,7 +500,7 @@ export function QuestionnaireForm({
             ) : saved ? (
               "Saved ✓"
             ) : (
-              "Save questionnaire"
+              "Save project brief"
             )}
           </Button>
         </div>

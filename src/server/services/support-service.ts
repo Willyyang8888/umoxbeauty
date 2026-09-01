@@ -19,7 +19,13 @@ import {
   resolvePayPalOrderStatus,
   resolveStripeStatus
 } from "@/lib/transaction-status";
-import { minAmountCents, maxAmountCents, validateAmount } from "@/features/support/schema";
+import {
+  minAmountCents,
+  maxAmountCents,
+  validateAmount,
+  resolveOfficialPackage,
+  SERVICE_SKU_LABEL
+} from "@/features/support/schema";
 import { env } from "@/lib/env";
 
 type CheckoutInput = {
@@ -31,6 +37,9 @@ type CheckoutInput = {
   message?: string;
   preferredGateway?: PaymentGatewayName;
   serviceSku?: string;
+  packageId?: string;
+  isFreePreview?: boolean;
+  projectBrief?: any;
 };
 
 async function getGatewayAmountBounds(): Promise<{ min: number; max: number }> {
@@ -40,7 +49,18 @@ async function getGatewayAmountBounds(): Promise<{ min: number; max: number }> {
 export async function createCheckoutSession(input: CheckoutInput) {
   const { min: minAllowed, max: maxAllowed } = await getGatewayAmountBounds();
 
-  if (!validateAmount(input.amount) || input.amount < minAllowed || input.amount > maxAllowed) {
+  let finalAmount = input.amount;
+  let resolvedPackage: ReturnType<typeof resolveOfficialPackage> = null;
+  const packageIdOrSku = input.packageId || input.serviceSku;
+
+  if (packageIdOrSku) {
+    resolvedPackage = resolveOfficialPackage(packageIdOrSku);
+    if (resolvedPackage) {
+      finalAmount = resolvedPackage.priceCents;
+    }
+  }
+
+  if (!validateAmount(finalAmount) || finalAmount < minAllowed || finalAmount > maxAllowed) {
     const formatCad = (cents: number) =>
       new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD" }).format(cents / 100);
     throw new Error(
@@ -50,29 +70,38 @@ export async function createCheckoutSession(input: CheckoutInput) {
 
   const sessionReference = generatePublicReference("SUP");
   const transactionReference = generatePublicReference("TRX");
-  const selectedGateway = await resolveCheckoutGateway(input.preferredGateway);
-  const gateway = await createPaymentGateway(selectedGateway);
 
   const normalizedName = input.donorName.trim() || "Customer";
   const normalizedEmail = input.donorEmail.trim();
-  const normalizedSku = input.serviceSku ?? undefined;
+  const normalizedSku = resolvedPackage?.sku || input.serviceSku || undefined;
+  const normalizedPackageId = resolvedPackage?.sku || input.packageId || undefined;
+  const packageName = normalizedPackageId && SERVICE_SKU_LABEL[normalizedPackageId as keyof typeof SERVICE_SKU_LABEL]
+    ? SERVICE_SKU_LABEL[normalizedPackageId as keyof typeof SERVICE_SKU_LABEL]
+    : undefined;
+  const isFree = finalAmount === 0 || !!input.isFreePreview;
+
+  const commonMetadata = {
+    serviceSku: normalizedSku,
+    packageId: normalizedPackageId,
+    packageName: packageName,
+    projectType: "ai_product_photography",
+    projectBrief: input.projectBrief || null,
+    channel: "web_checkout",
+    orderType: "ai_product_photography"
+  };
 
   const session = await prisma.supportSession.create({
     data: {
       publicReference: sessionReference,
-      paymentLabel: "SERVICE_PURCHASE",
-      requestedAmount: input.amount,
+      paymentLabel: "PROJECT_ORDER",
+      requestedAmount: finalAmount,
       currency: input.currency,
       donorName: normalizedName,
       donorEmail: normalizedEmail,
       isAnonymous: input.isAnonymous || !normalizedEmail,
       message: input.message,
-      status: SupportTransactionStatus.CREATED,
-      metadata: {
-        serviceSku: normalizedSku,
-        channel: "web_checkout",
-        orderType: "digital_beauty_service"
-      }
+      status: isFree ? SupportTransactionStatus.SUCCEEDED : SupportTransactionStatus.CREATED,
+      metadata: commonMetadata
     }
   });
 
@@ -80,26 +109,54 @@ export async function createCheckoutSession(input: CheckoutInput) {
     data: {
       sessionId: session.id,
       publicReference: transactionReference,
-      gateway: selectedGateway,
-      amount: input.amount,
+      gateway: isFree ? PaymentGatewayName.STRIPE : PaymentGatewayName.STRIPE,
+      amount: finalAmount,
       currency: input.currency,
-      status: SupportTransactionStatus.CREATED,
-      paymentType: "SERVICE_PURCHASE",
+      status: isFree ? SupportTransactionStatus.SUCCEEDED : SupportTransactionStatus.CREATED,
+      paymentType: "PROJECT_ORDER",
       donorName: normalizedName,
       donorEmail: normalizedEmail,
       isAnonymous: input.isAnonymous || !normalizedEmail,
       message: input.message,
-      metadata: {
-        serviceSku: normalizedSku
-      }
+      paidAt: isFree ? new Date() : undefined,
+      metadata: commonMetadata
     }
   });
+
+  if (isFree) {
+    await prisma.supportSession.update({
+      where: { id: session.id },
+      data: {
+        successfulTransaction: transaction.id
+      }
+    });
+
+    await dispatchReceipt(transaction.id);
+
+    return {
+      reference: transaction.publicReference,
+      transactionId: transaction.id,
+      gateway: PaymentGatewayName.STRIPE,
+      clientSecret: undefined,
+      checkoutUrl: undefined,
+      stripePublishableKey: env.STRIPE_PUBLISHABLE_KEY ?? "",
+      amountCents: finalAmount,
+      currency: input.currency,
+      status: SupportTransactionStatus.SUCCEEDED,
+      donorName: normalizedName,
+      donorEmail: normalizedEmail,
+      isFreePreview: true
+    };
+  }
+
+  const selectedGateway = await resolveCheckoutGateway(input.preferredGateway);
+  const gateway = await createPaymentGateway(selectedGateway);
 
   const baseUrl = env.APP_URL ?? env.NEXTAUTH_URL ?? "http://localhost:3000";
   const result = await gateway.createPayment({
     transactionId: transaction.id,
     publicReference: transaction.publicReference,
-    amount: input.amount,
+    amount: finalAmount,
     currency: input.currency,
     donorEmail: normalizedEmail,
     donorName: normalizedName,
@@ -119,6 +176,7 @@ export async function createCheckoutSession(input: CheckoutInput) {
   await prisma.supportTransaction.update({
     where: { id: transaction.id },
     data: {
+      gateway: selectedGateway,
       gatewayPaymentIntentId: result.gatewayPaymentIntentId,
       gatewayTransactionId: result.gatewayTransactionId,
       status: result.status
@@ -137,7 +195,7 @@ export async function createCheckoutSession(input: CheckoutInput) {
     clientSecret: result.clientSecret,
     checkoutUrl: result.checkoutUrl,
     stripePublishableKey: env.STRIPE_PUBLISHABLE_KEY ?? "",
-    amountCents: input.amount,
+    amountCents: finalAmount,
     currency: input.currency,
     status: result.status,
     donorName: normalizedName,

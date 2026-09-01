@@ -26,8 +26,9 @@ export default async function SuccessPage({
   const sku =
     (transaction.metadata as { serviceSku?: ServiceSku } | null)?.serviceSku ??
     skuFromAmount(transaction.amount) ??
-    "STARTER_GUIDE_10";
+    "STARTER_29";
   const serviceName = SERVICE_SKU_LABEL[sku];
+  const isFreePreview = sku === "FREE_PREVIEW_0";
 
   return (
     <div className="mx-auto max-w-4xl space-y-8 px-6 py-12">
@@ -38,12 +39,12 @@ export default async function SuccessPage({
               Order confirmed
             </p>
             <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
-              Thank you for your order
+              Project Ordered Successfully
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-7 text-zinc-600">
-              Your payment has been received. Complete the short questionnaire below so we can
-              prepare your personalized digital beauty service. Your guide, report or
-              consultation will be delivered digitally to the email on file.
+              {isFreePreview
+                ? "Your Free Preview request has been received. Your watermarked preview image will be delivered by email within 24 hours."
+                : "Thank you for your order. MOK Image will begin preparing your AI product photography project. Delivery will be sent by email within the timeframe for your package."}
             </p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">
@@ -55,7 +56,7 @@ export default async function SuccessPage({
         <dl className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-2xl bg-zinc-50 p-4">
             <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500">
-              Service
+              Package
             </dt>
             <dd className="mt-2 text-sm font-medium text-ink">{serviceName}</dd>
           </div>
@@ -91,7 +92,7 @@ export default async function SuccessPage({
             <p className="mt-2 text-sm text-ink">
               Digital delivery to{" "}
               <span className="font-medium">
-                {transaction.donorEmail || "the email provided in your questionnaire"}
+                {transaction.donorEmail || "the customer email provided with your order"}
               </span>
             </p>
           </div>

@@ -8,7 +8,7 @@ export default async function ServicesCheckoutPage() {
   const gatewayOptions = await getSupportPageGatewayOptions();
   const presetAmounts = Array.isArray(content.presetAmounts)
     ? (content.presetAmounts as number[])
-    : [1000, 2500, 5000];
+    : [0, 2900, 5900, 9900];
 
   const anyGatewayReady = Boolean(env.PAYPAL_CLIENT_ID) || Boolean(env.STRIPE_PUBLISHABLE_KEY);
 

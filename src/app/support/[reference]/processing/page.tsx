@@ -26,8 +26,8 @@ export default async function ProcessingPage({
   return (
     <div className="px-6 py-12">
       <SupportStatusCard
-        title="Payment processing"
-        description="The system is confirming the payment result. You can safely refresh this page and should not submit the payment again."
+        title="Processing your order"
+        description="The system is confirming the payment result for your project order. You can safely refresh this page and should not submit the payment again. Product imagery delivery will begin once confirmed."
         transaction={transaction}
       />
     </div>

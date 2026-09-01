@@ -6,11 +6,11 @@ import { SiteHeader } from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: {
-    default: "Umox Beauty",
-    template: "%s | Umox Beauty"
+    default: "MOK Image — AI Product Photography for E-commerce",
+    template: "%s | MOK Image"
   },
   description:
-    "Umox Beauty is a direct project support website operated by 1498780 B.C. LTD., a Canadian company."
+    "Turn simple product photos into polished commercial imagery for online stores, Amazon/Etsy listings, ads and social media. No subscription. Pay per project."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

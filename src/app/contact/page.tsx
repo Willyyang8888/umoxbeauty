@@ -10,10 +10,9 @@ export default async function ContactPage() {
     <div className="mx-auto max-w-5xl px-6 py-12">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">Contact</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Contact us</h1>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">Contact MOK Image</h1>
         <p className="mt-4 text-base leading-8 text-zinc-600">
-          For service questions, order inquiries, refund requests, digital delivery issues or
-          business inquiries, send us a message below.
+          For project inquiries, order questions, delivery help, revision requests, refund assistance or business partnerships, send us a message below.
         </p>
       </div>
 
@@ -22,12 +21,10 @@ export default async function ContactPage() {
         <Card>
           <p className="text-sm font-semibold text-ink">Public contact details</p>
           <div className="mt-4 space-y-3 text-sm leading-7 text-zinc-600">
-            <p>Operator: {placeholders.LEGAL_COMPANY_NAME}</p>
+            <p>Operator: 1498780 B.C. LTD. ({placeholders.LEGAL_COMPANY_NAME})</p>
             <p>Email: {placeholders.SUPPORT_EMAIL}</p>
-            <p>
-              Order questions, delivery help, refund requests and business inquiries may be sent
-              through the contact form or email above.
-            </p>
+            <p>Response time: Within 1 business day for most inquiries</p>
+            <p>Order references: Include your order number (if available) to help us assist faster.</p>
           </div>
         </Card>
       </div>
