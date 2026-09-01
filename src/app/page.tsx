@@ -2,8 +2,6 @@ import Link from "next/link";
 import {
   ArrowRight,
   Sparkles,
-  Palette,
-  Lightbulb,
   Shield,
   Lock,
   CreditCard,
@@ -13,8 +11,9 @@ import {
   CheckCircle2,
   HelpCircle,
   ChevronDown,
-  Image as ImageIcon,
-  Mail
+  Mail,
+  Heart,
+  Clock
 } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
@@ -22,18 +21,18 @@ import { Card } from "@/components/ui/card";
 const valueProps = [
   {
     icon: Sparkles,
-    title: "Personalized recommendations",
-    body: "Makeup ideas, product suggestions and beauty guidance based on your tone, style, occasion, preferences and budget."
+    title: "Personalized to you",
+    body: "Every guide, report and consultation is tailored to your individual skin type, preferences, goals and lifestyle — no one-size-fits-all advice."
   },
   {
-    icon: Palette,
-    title: "Practical daily beauty guidance",
-    body: "Get routines, colour pairings and suggestions that work for your lifestyle and the products you already own."
+    icon: Shield,
+    title: "Practical & actionable",
+    body: "Receive clear, specific beauty recommendations across product categories, makeup application, skincare routines and styling choices."
   },
   {
-    icon: Lightbulb,
-    title: "Smarter beauty decisions",
-    body: "Clear, actionable suggestions without the noise of endless product comparisons and sponsored content."
+    icon: Heart,
+    title: "Fast digital delivery",
+    body: "Delivered in hours, not weeks. Your personalized service is sent directly to your inbox within the stated delivery window."
   }
 ];
 
@@ -106,52 +105,79 @@ const services = [
 const howItWorks = [
   {
     step: "01",
-    title: "Choose Your Service",
-    body: "Select the level of personalized beauty guidance you want."
+    title: "Choose a Beauty Service",
+    body: "Select the Starter Guide, Personalized Report or Premium Consultation that matches your needs and budget."
   },
   {
     step: "02",
-    title: "Submit Your Information",
-    body: "Complete a short questionnaire after purchase and optionally upload photos."
+    title: "Share Your Preferences",
+    body: "Answer a short beauty questionnaire. Uploading photos is optional — you can receive excellent results without sharing any images."
   },
   {
     step: "03",
-    title: "Receive by Email",
-    body: "Your personalized guide, report or consultation is prepared and delivered digitally by email within the stated delivery window."
+    title: "Pay & Receive by Email",
+    body: "Complete secure checkout by card via Helcim. Your personalized digital service is delivered by email within the stated delivery window."
   }
+];
+
+const beforeAfterSlides = [
+  {
+    label: "Skincare & Routine",
+    beforeBg: "bg-amber-100",
+    afterBg: "bg-emerald-50"
+  },
+  {
+    label: "Makeup & Product",
+    beforeBg: "bg-rose-100",
+    afterBg: "bg-zinc-50"
+  },
+  {
+    label: "Styling & Looks",
+    beforeBg: "bg-violet-100",
+    afterBg: "bg-amber-50"
+  }
+];
+
+const styleLooks = [
+  { name: "Skincare Routines", icon: Shield, desc: "Step-by-step routines matched to your skin type, concerns and lifestyle." },
+  { name: "Product Picks", icon: Sparkles, desc: "Category-specific product recommendations including dupes and budget options." },
+  { name: "Makeup Advice", icon: Heart, desc: "Application techniques, shade matching and looks tailored to your features." },
+  { name: "Style Guidance", icon: FileText, desc: "Makeup, hair and styling suggestions to complement your preferences." },
+  { name: "AI-Assisted", icon: UserCheck, desc: "Enhanced with AI analysis, quality-checked for practical, safe recommendations." },
+  { name: "Digital Delivery", icon: Mail, desc: "Every service is delivered as a shareable digital document by email." }
 ];
 
 const trustStrip = [
   { icon: Shield, label: "Operated by a Canadian company" },
-  { icon: Lock, label: "Secure payment processing" },
+  { icon: Lock, label: "Secure Helcim payment processing" },
   { icon: CreditCard, label: "One-time purchase only" },
   { icon: Mail, label: "Digital delivery by email" }
 ];
 
 const faqs = [
   {
-    q: "Do I need to upload a photo?",
-    a: "No. Photo upload is optional. You can receive recommendations based entirely on the information you provide."
+    q: "What beauty information do I need to provide?",
+    a: "It depends on the service. The Starter Guide asks for basic beauty preferences, skin and makeup goals and style direction. The Personalized Report and Premium Consultation can optionally include age range, current products used, specific concerns and photo uploads for deeper personalization."
   },
   {
-    q: "Is this a subscription?",
-    a: "No. All current services are one-time purchases."
+    q: "Is photo upload required?",
+    a: "No. Photo upload is completely optional for the Personalized Beauty Report and Premium AI Beauty Consultation. You can receive a high-quality personalized service without uploading any photos at all."
+  },
+  {
+    q: "Who prepares my beauty guide or report?",
+    a: "Umox Beauty services combine AI-assisted analysis with quality checking to ensure the recommendations are practical, safe and appropriate to the information you provide."
+  },
+  {
+    q: "Can I request answers to specific beauty questions?",
+    a: "Yes. The Premium AI Beauty Consultation is specifically designed so you can list specific beauty questions you would like answered, and request tailored product or category recommendations."
   },
   {
     q: "How long does delivery take?",
     a: "Beauty Starter Guide: within 2–4 hours. Personalized Beauty Report: within 24–36 hours. Premium AI Beauty Consultation: within 36–48 hours. All services are delivered digitally by email."
   },
   {
-    q: "How will I receive my service?",
-    a: "Your personalized guide, report or consultation will be delivered digitally to the email address provided with your order within the stated delivery window."
-  },
-  {
     q: "What payment methods can I use?",
     a: "Secure online payments are processed by Helcim. You may pay securely online using credit or debit card payment options at checkout."
-  },
-  {
-    q: "Are recommendations medical advice?",
-    a: "No. UMOX Beauty provides general beauty, cosmetic and style recommendations and does not provide medical diagnosis or medical treatment."
   }
 ];
 
@@ -164,25 +190,24 @@ export default function HomePage() {
             Online beauty digital services
           </p>
           <h1 className="mx-auto max-w-4xl text-4xl font-semibold tracking-tight text-ink md:text-6xl">
-            Personalized Beauty Guidance, Made Simple
+            Personalized digital beauty services, delivered to your inbox.
           </h1>
           <p className="mx-auto max-w-2xl text-base leading-8 text-zinc-600 md:text-lg">
-            Get personalized beauty recommendations, digital guides and AI-assisted beauty
-            insights based on your preferences, goals and personal style.
+            Umox Beauty provides personalized digital beauty guides, reports and AI-assisted beauty consultation services directly to customers. Delivered digitally by email.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/support#service-checkout"
+              href="/support"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white"
             >
-              Choose a Service
+              Shop Services
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="#how-it-works"
+              href="#services"
               className="inline-flex items-center rounded-full border border-black/10 px-6 py-3 text-sm font-semibold text-ink"
             >
-              How It Works
+              See Services
             </Link>
           </div>
         </div>
@@ -191,10 +216,10 @@ export default function HomePage() {
       <section className="mt-20">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-            What we offer
+            Why Umox Beauty
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-            Beauty services built around you
+            Personalized beauty services, delivered digitally.
           </h2>
         </div>
         <div className="grid gap-6 md:grid-cols-3">
@@ -210,17 +235,93 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="examples" className="mt-24 scroll-mt-24">
+        <Card className="p-8 md:p-10">
+          <div className="mb-8 text-center">
+            <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
+              What we cover
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+              Three beauty service areas, personalized for you
+            </h2>
+          </div>
+          <div className="space-y-8">
+            {beforeAfterSlides.map((slide, idx) => (
+              <div key={slide.label} className="space-y-3">
+                <p className="text-sm font-semibold text-ink">{slide.label}</p>
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/5 ${slide.beforeBg}`}>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="rounded-lg bg-black/10 px-4 py-2 text-xs font-medium text-zinc-700">
+                          {slide.label} service area
+                        </div>
+                      </div>
+                      <div className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-zinc-700 shadow-sm">
+                        Your input
+                      </div>
+                    </div>
+                    <p className="text-xs text-zinc-500">
+                      You share your beauty preferences, goals and optional notes.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-black/5 ${slide.afterBg}`}>
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="rounded-lg bg-black/5 px-4 py-2 text-xs font-medium text-zinc-700">
+                          Umox Beauty personalized delivery
+                        </div>
+                      </div>
+                      <div className="absolute left-3 top-3 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white shadow-sm">
+                        Delivered
+                      </div>
+                    </div>
+                    <p className="text-xs text-zinc-500">
+                      Personalized recommendations delivered digitally by email within the stated delivery window.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </section>
+
+      <section className="mt-24">
+        <div className="mb-10 text-center">
+          <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
+            What you receive
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+            Six ways our services help you look and feel your best
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-zinc-600">
+            Every Umox Beauty service combines personalized recommendations across the areas below. Mix and match requests based on what matters to you most.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {styleLooks.map((look) => (
+            <Card key={look.name} className="p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft">
+                <look.icon className="h-5 w-5 text-brand" />
+              </div>
+              <p className="mt-5 text-base font-semibold text-ink">{look.name}</p>
+              <p className="mt-2 text-sm leading-7 text-zinc-600">{look.desc}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
       <section id="services" className="mt-24 scroll-mt-24">
         <div className="mb-10 text-center">
           <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-            Our services
+            Pricing
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-            Choose the service that fits you
+            Three service tiers to match your needs
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-zinc-600">
-            Every service is delivered digitally. All purchases are one-time — no subscription, no
-            recurring charges.
+            Every service is delivered digitally. All purchases are one-time — no subscription, no recurring charges.
           </p>
         </div>
 
@@ -234,7 +335,7 @@ export default function HomePage() {
             >
               {svc.featured ? (
                 <div className="absolute right-6 top-0 -translate-y-1/2 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
-                  Most popular
+                  Most Popular
                 </div>
               ) : null}
               <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft">
@@ -260,13 +361,13 @@ export default function HomePage() {
                 </ul>
               </div>
               <div className="mt-5 flex items-start gap-2 text-sm text-zinc-600">
-                <FileText className="mt-0.5 h-4 w-4 flex-none text-zinc-400" />
+                <Clock className="mt-0.5 h-4 w-4 flex-none text-zinc-400" />
                 <span className="leading-6">{svc.delivery}</span>
               </div>
               <a
                 href={svc.helcimUrl}
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white"
                 rel="noopener"
+                className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white"
               >
                 {svc.cta}
                 <ArrowRight className="h-4 w-4" />
@@ -299,15 +400,15 @@ export default function HomePage() {
           </div>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
             <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
-              <ImageIcon className="mt-0.5 h-4 w-4 flex-none text-brand" />
+              <Shield className="mt-0.5 h-4 w-4 flex-none text-brand" />
               <span className="leading-6">
-                Photo upload is always optional. Recommendations work perfectly with text information alone.
+                Photo upload is optional. You can receive excellent personalized results by sharing your beauty preferences, goals and notes, or add photos for deeper personalization.
               </span>
             </div>
             <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
               <CreditCard className="mt-0.5 h-4 w-4 flex-none text-brand" />
               <span className="leading-6">
-                Secure online payments are processed by Helcim. Credit and debit card payments available.
+                Secure online payments are processed by Helcim. Credit and debit card payments available. One-time purchase only.
               </span>
             </div>
           </div>
@@ -352,7 +453,7 @@ export default function HomePage() {
           ))}
         </div>
         <div className="mt-6 rounded-2xl border border-black/5 bg-white p-5 text-center text-xs leading-6 text-zinc-500">
-          Umox Beauty digital services are one-time purchases delivered electronically. Before purchasing, review the{" "}
+          Umox Beauty services are one-time purchases delivered electronically. Before purchasing, review the{" "}
           <Link href="/legal/refund-policy" className="underline underline-offset-2 hover:text-ink">
             refund policy
           </Link>{" "}

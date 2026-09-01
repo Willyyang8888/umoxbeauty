@@ -11,12 +11,12 @@ import {
   FileText,
   ClipboardList,
   UserCheck,
+  Sparkles,
   Mail
 } from "lucide-react";
 import type { PaymentGatewayName } from "@prisma/client";
 
 import { Card } from "@/components/ui/card";
-import { SupportCheckoutForm } from "@/components/support/support-checkout-form";
 
 export type ServiceSku =
   | "STARTER_GUIDE_10"
@@ -24,9 +24,9 @@ export type ServiceSku =
   | "PREMIUM_CONSULTATION_50";
 
 const trustItems = [
-  { icon: Shield, label: "Operated by a Canadian company" },
-  { icon: Lock, label: "Secure processing" },
-  { icon: CreditCard, label: "One-time CAD payment" },
+  { icon: Shield, label: "Canadian company operated" },
+  { icon: Lock, label: "Secure Helcim processing" },
+  { icon: CreditCard, label: "One-time service purchase" },
   { icon: Mail, label: "Digital delivery by email" }
 ];
 
@@ -42,6 +42,7 @@ export interface ServiceItem {
   delivery: string;
   cta: string;
   helcimUrl: string;
+  featured?: boolean;
 }
 
 const services: ServiceItem[] = [
@@ -84,7 +85,8 @@ const services: ServiceItem[] = [
     delivery: "Delivery: Within 24–36 hours. Delivered digitally by email.",
     cta: "Get Personalized Report — CA$25",
     helcimUrl:
-      "https://umox-beauty.myhelcim.com/hosted/?token=7f2d945acba48d32190f67&itemSKU1=UMOX-PBR-25&itemDescription1=Personalized+digital+beauty+report+based+on+the+customer%27s+preferences%2C+goals%2C+current+products+and+optional+photo+submission%2C+with+tailored+beauty%2C+product%2C+makeup+and+style+recommendations.&itemQuantity1=1&itemPrice1=25&amountHash=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52&itemPriceHash1=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52"
+      "https://umox-beauty.myhelcim.com/hosted/?token=7f2d945acba48d32190f67&itemSKU1=UMOX-PBR-25&itemDescription1=Personalized+digital+beauty+report+based+on+the+customer%27s+preferences%2C+goals%2C+current+products+and+optional+photo+submission%2C+with+tailored+beauty%2C+product%2C+makeup+and+style+recommendations.&itemQuantity1=1&itemPrice1=25&amountHash=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52&itemPriceHash1=89b235c0f348544a11785f0a759c73a63c2612f932a615c020cfa53ad1ca1e52",
+    featured: true
   },
   {
     sku: "PREMIUM_CONSULTATION_50",
@@ -118,6 +120,13 @@ export interface ServicesCheckoutClientProps {
 }
 
 export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
+  const scrollToForm = () => {
+    const el = document.getElementById("service-form");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-12">
       <Link
@@ -132,16 +141,16 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
         <div className="space-y-8">
           <div>
             <p className="text-xs font-semibold tracking-[0.22em] text-brand uppercase">
-              Services
+              Project
             </p>
             <h1
               id="service-checkout"
               className="mt-3 text-4xl font-semibold tracking-tight text-ink"
             >
-              Choose your beauty service
+              Choose a Beauty Service
             </h1>
             <p className="mt-4 text-base leading-8 text-zinc-600">
-              Select a service below to begin. All services are one-time digital purchases.
+              Choose a service below. All services are one-time purchases.
               No subscription, no recurring charges.
             </p>
           </div>
@@ -160,7 +169,21 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
 
           <div className="space-y-4">
             {services.map((svc) => (
-              <Card key={svc.sku} id={`sku-${svc.sku}`} className="p-6 scroll-mt-28">
+              <Card
+                key={svc.sku}
+                id={`sku-${svc.sku}`}
+                className={`p-6 scroll-mt-28 relative ${
+                  svc.featured ? "ring-2 ring-brand border-brand" : ""
+                }`}
+              >
+                {svc.featured && (
+                  <div className="absolute -top-3 left-6">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-white">
+                      <Sparkles className="h-3 w-3" />
+                      Most popular
+                    </span>
+                  </div>
+                )}
                 <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                   <div className="flex items-start gap-4">
                     <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-brand-soft">
@@ -208,25 +231,65 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
           </div>
         </div>
 
-        <div id="service-form" className="scroll-mt-28">
-          {props.anyGatewayReady ? (
-            <SupportCheckoutForm
-              presetAmounts={props.presetAmounts}
-              initialGateway={props.initialGateway}
-              minAmountCents={props.minAmountCents}
-              maxAmountCents={props.maxAmountCents}
-            />
-          ) : (
-            <Card className="flex flex-col items-center justify-center p-10 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-100">
-                <CreditCard className="h-5 w-5 text-zinc-500" />
+        <div id="service-form" className="scroll-mt-28 space-y-6">
+          <Card className="p-8">
+            <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+                  Secure Checkout
+                </p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight text-ink">
+                  Pay securely by card via Helcim
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-zinc-600">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand">
+                    <Shield className="h-3 w-3" />
+                    PCI compliant
+                  </span>{" "}
+                  Secure online payments are processed by Helcim. Credit and debit card payments available. Service delivery times are listed on each service above.
+                </p>
               </div>
-              <p className="mt-6 text-base font-semibold text-ink">
-                Online checkout is currently being prepared.
-              </p>
-              <p className="mt-2 text-sm leading-7 text-zinc-500">Please check back soon.</p>
-            </Card>
-          )}
+            </div>
+
+            <div className="mt-8 grid gap-3 md:grid-cols-3">
+              {services.map((svc) => (
+                <a
+                  key={`helcim-${svc.sku}`}
+                  href={svc.helcimUrl}
+                  rel="noopener"
+                  className="flex flex-col items-center gap-2 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-6 text-center transition hover:bg-white hover:shadow-sm"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft">
+                    <svc.icon className="h-5 w-5 text-brand" />
+                  </div>
+                  <div className="text-xs font-semibold uppercase tracking-wide text-brand">
+                    {svc.tagline}
+                  </div>
+                  <div className="text-lg font-semibold text-ink">{svc.name}</div>
+                  <div className="text-sm text-zinc-500">{svc.delivery}</div>
+                  <div className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-4 py-3 text-sm font-semibold text-white">
+                    {svc.cta}
+                    <ArrowRight className="h-4 w-4" />
+                  </div>
+                </a>
+              ))}
+            </div>
+          </Card>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
+              <Shield className="mt-0.5 h-4 w-4 flex-none text-brand" />
+              <span className="leading-6">
+                Helcim Level 1 PCI DSS compliant checkout. Your card details are processed securely on Helcim servers — never stored by Umox Beauty.
+              </span>
+            </div>
+            <div className="flex items-start gap-3 rounded-2xl border border-black/5 bg-zinc-50/60 px-5 py-4 text-sm text-zinc-700">
+              <Mail className="mt-0.5 h-4 w-4 flex-none text-brand" />
+              <span className="leading-6">
+                After successful payment, your service confirmation and digital delivery will be sent to the email you enter at Helcim checkout.
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
