@@ -12,13 +12,13 @@ export async function SiteHeader() {
           {content.siteName}
         </Link>
         <nav className="flex items-center gap-6 text-sm text-zinc-600">
-          <Link href="/#examples">Examples</Link>
+          <Link href="/#services">Services</Link>
           <Link href="/#how-it-works">How It Works</Link>
-          <Link href="/#services">Pricing</Link>
           <Link href="/#faq">FAQ</Link>
+          <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
-          <Link href="/support" className="rounded-full bg-brand px-4 py-2 font-medium text-white">
-            Start a Project
+          <Link href="/#services" className="rounded-full bg-brand px-4 py-2 font-medium text-white">
+            Shop Services
           </Link>
         </nav>
       </div>

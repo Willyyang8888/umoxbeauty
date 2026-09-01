@@ -197,17 +197,17 @@ export default function HomePage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
-              href="/support"
+              href="#services"
               className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white"
             >
-              Shop Services
+              Choose a Service
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="#services"
+              href="#how-it-works"
               className="inline-flex items-center rounded-full border border-black/10 px-6 py-3 text-sm font-semibold text-ink"
             >
-              See Services
+              How It Works
             </Link>
           </div>
         </div>
