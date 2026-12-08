@@ -92,7 +92,12 @@ export async function POST(request: Request) {
       }
     }
 
-    const session = await createCheckoutSession(input);
+    const session = await createCheckoutSession({
+      ...input,
+      donorName: input.customerName,
+      donorEmail: input.customerEmail,
+      isAnonymous: !input.customerEmail.trim()
+    });
 
     return NextResponse.json(session, { status: 201 });
   } catch (error) {

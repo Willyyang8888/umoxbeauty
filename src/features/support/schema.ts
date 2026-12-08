@@ -39,6 +39,15 @@ export const projectBriefSchema = z.object({
   permissionConfirmed: z.literal(true)
 });
 
+export const questionnaireSchema = projectBriefSchema.extend({
+  stylePreferenceRaw: z.string().trim().max(40).optional().or(z.literal("")),
+  aspectRatioRaw: z.string().trim().max(40).optional().or(z.literal("")),
+  productName: z.string().trim().max(200).optional().or(z.literal("")),
+  brandName: z.string().trim().max(200).optional().or(z.literal("")),
+  backgroundPreference: z.string().trim().max(500).optional().or(z.literal("")),
+  colorPaletteNotes: z.string().trim().max(500).optional().or(z.literal(""))
+});
+
 export const checkoutSchema = z.object({
   amount: z.number().int().min(0).max(maxAmountCents),
   currency: z.literal("CAD"),
