@@ -21,7 +21,8 @@ import { Card } from "@/components/ui/card";
 export type ServiceSku =
   | "STARTER_GUIDE_10"
   | "PERSONALIZED_REPORT_25"
-  | "PREMIUM_CONSULTATION_50";
+  | "PREMIUM_CONSULTATION_50"
+  | "CUSTOM_AMOUNT";
 
 const trustItems = [
   { icon: Shield, label: "Canadian company operated" },
@@ -108,6 +109,25 @@ const services: ServiceItem[] = [
     cta: "Start Consultation — CA$50",
     helcimUrl:
       "https://umox-beauty.myhelcim.com/hosted/?token=58a871e1adff85ffe3496f&itemSKU1=UMOX-PABC-50&itemDescription1=One-time+personalized+AI-assisted+beauty+consultation+with+detailed+beauty%2C+product%2C+makeup+and+style+recommendations+based+on+the+customer%27s+goals%2C+preferences%2C+questions+and+optional+photo+submission.&itemQuantity1=1&itemPrice1=50&amountHash=a99210875f112a6e8ab130a4a4fb700a903c05dfe49bc3c4ec22ce3827cb20be&itemPriceHash1=a99210875f112a6e8ab130a4a4fb700a903c05dfe49bc3c4ec22ce3827cb20be"
+  },
+  {
+    sku: "CUSTOM_AMOUNT",
+    name: "Custom Amount",
+    price: "CA$1 – CA$500",
+    amountCents: 0,
+    tagline: "You choose the amount",
+    icon: CreditCard,
+    description:
+      "Have a different budget or request in mind? Enter any amount from CA$1 to CA$500 and pay securely by card via Helcim.",
+    bullets: [
+      "Your preferred amount (CA$1–CA$500)",
+      "Brief beauty preferences in a short questionnaire",
+      "Optional notes about your request"
+    ],
+    delivery: "Delivery: confirmed by email based on your request.",
+    cta: "Pay a Custom Amount",
+    helcimUrl:
+      "https://umox-beauty.myhelcim.com/hosted/?token=01e1a8ab68c7c72f78f62f"
   }
 ];
 
@@ -251,7 +271,7 @@ export function ServicesCheckoutClient(props: ServicesCheckoutClientProps) {
               </div>
             </div>
 
-            <div className="mt-8 grid gap-3 md:grid-cols-3">
+            <div className="mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
               {services.map((svc) => (
                 <a
                   key={`helcim-${svc.sku}`}

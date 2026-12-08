@@ -375,6 +375,32 @@ export default function HomePage() {
             </Card>
           ))}
         </div>
+
+        <Card className="mt-6 flex flex-col gap-5 p-7 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-4">
+            <div className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-brand-soft">
+              <CreditCard className="h-5 w-5 text-brand" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-brand">You choose the amount</p>
+              <h3 className="mt-1 text-xl font-semibold text-ink">Custom Amount</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-7 text-zinc-600">
+                Have a different budget or request in mind? Enter any amount from CA$1 to CA$500 and pay securely by card via Helcim.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-col items-start gap-3 md:items-end">
+            <p className="text-2xl font-semibold tracking-tight text-ink">CA$1 – CA$500</p>
+            <a
+              href="https://umox-beauty.myhelcim.com/hosted/?token=01e1a8ab68c7c72f78f62f"
+              rel="noopener"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-white md:w-auto"
+            >
+              Pay a Custom Amount
+              <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
+        </Card>
       </section>
 
       <section id="how-it-works" className="mt-24 scroll-mt-24">
